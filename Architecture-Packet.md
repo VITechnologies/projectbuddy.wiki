@@ -95,9 +95,13 @@ stakeholders and concerns, and retained decision rationale.
   the `standards-review-local` self-hosted runner (same host already
   running the `VITechnologies/SandboxSBOMReporting` runner, as a separate,
   independently-registered runner instance).
-- Runtime dependencies: NI LabVIEW + VIPM (on provisioned VMs, activated
-  only via human-driven interactive steps, never automated -- see
-  REQ-018/REQ-019 in [[Software-Requirements-Specification]]);
+- Runtime dependencies: NI LabVIEW (on provisioned VMs, activated only
+  via human-driven interactive steps, never automated -- see
+  REQ-018/REQ-019 in [[Software-Requirements-Specification]]) + VIPM
+  (LabVIEW-gated: human-activated on Windows; on Ubuntu-LabVIEW, VIPM
+  itself is activated non-interactively via `vipm activate
+  --direct-vipm-io` as a deliberate, narrower automated exception -- see
+  REQ-032 in [[Software-Requirements-Specification]]);
   Docker (for the containerized pipelines); `gh` CLI + GitHub Actions
   (throughout); PowerShell 7+ and Python 3.11+ (cross-platform script
   runtime); VirtualBox + VBoxManage (VM lifecycle control); pywinrm (guest
