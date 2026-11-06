@@ -55,9 +55,14 @@ stakeholders and concerns, and retained decision rationale.
 
 | Component | Container | Responsibility |
 | --- | --- | --- |
-| `build-virtualbox.ps1`/`.sh` | VM provisioning | Create a VirtualBox VM from an explicit, no-default identity input set |
-| `provision-windows-guest.py` | VM provisioning | Drive unattended Windows guest setup |
-| `vnc-bootstrap.py`, `vnc-console.sh` | VM provisioning | VNC-based bootstrap/console access to a guest VM |
+| `build-virtualbox.ps1`/`.sh` (Windows-LabVIEW) | VM provisioning | Create a VirtualBox VM from an explicit, no-default identity input set |
+| `build-virtualbox.ps1`/`.sh` (Ubuntu-LabVIEW) | VM provisioning | Same contract, dual Linux/Windows adapters so either host OS can orchestrate (REQ-021 in [[Software-Requirements-Specification]]) |
+| `provision-windows-guest.py` | VM provisioning | WinRM command dispatcher: `shutdown-guest`, `wait-ready` (real round-trip, not bare TCP), `install-vipm`, `install-labview`, `register-runner` |
+| `vnc-bootstrap.py`, `vnc-console.sh` | VM provisioning | VNC-based bootstrap/console access to a guest VM; configures WinRM on a fresh Windows guest without relying on `FirstLogonCommands` surviving a restart |
+| `winrm-setup-installer.nsi`, `host-bootstrap-installer.nsi` | VM provisioning | NSIS-compiled, non-interactively-runnable bootstrap installers with structural-determinism logging (see `.github/skills/nsis-host-installers/SKILL.md`) |
+| `vm/windows-labview/provisioning-manifest.json` | VM provisioning | Versioned schema (`sandbox-sbom-reporting/windows-labview-provisioning@1`) pinning the exact ISO/VIPM/LabVIEW/Actions-runner/PowerShell/NSSM binary hashes this pipeline is proven against |
+| `runner-inventory.example.json` | VM provisioning | Versioned schema (`vm-provisioning/windows-labview-runner-inventory@3`) a fork copies to track its own real, fork-local VM/runner fleet |
+| `package-vagrant-box.py`, `build-activation-receipt.py`, `verify-*-receipt.py` (Ubuntu-LabVIEW) | VM provisioning | Snapshot-based appliance lifecycle: base -> activated -> package-ready, each transition produces and independently verifies a receipt |
 | `Run-Pipeline.ps1`/`.sh` | Native SBOM pipeline | Orchestrate checkout, VIPM, build, and report stages for one project |
 | `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library of SBOM-building helpers |
 | `linux_sbom_pipeline.py`, `windows_sbom_pipeline.ps1` | Containerized SBOM pipeline | In-container equivalents of the native pipeline |
@@ -69,17 +74,38 @@ stakeholders and concerns, and retained decision rationale.
 ## Deployment View
 
 - Environments: GitHub-hosted `ubuntu-latest` runners (for registration/
-  dashboard/escalation logic); self-hosted runners (Windows+LabVIEW,
-  Ubuntu+LabVIEW, and now `standards-review-local`) for anything needing
-  real LabVIEW/VIPM or private-repo local credentials.
+  dashboard/escalation logic); self-hosted runners labeled
+  `vm-provisioner` (Linux and/or Windows, one per provisioning host) for
+  VM-provisioning workflow dispatch; self-hosted runners labeled
+  `standards-review-local` for compliance re-checking; the self-hosted
+  Windows/Ubuntu LabVIEW VM runners this engine itself provisions, once
+  built and registered (consumer-facing build/test capacity, a distinct
+  concern from the `vm-provisioner` host that builds them).
 - Nodes: VirtualBox VMs provisioned by this engine (Windows 11 + LabVIEW/
-  VIPM, Ubuntu 24.04 + LabVIEW/VIPM); the physical host machine running
+  VIPM: single-VM lifecycle, `validate` -> `create-vm` -> `install-vipm`
+  -> `install-labview` -> `register-runner`, each phase independently
+  dispatch-proven; Ubuntu 24.04 + LabVIEW/VIPM: snapshot-based appliance
+  lifecycle -- a base snapshot, an operator-activated snapshot reached only
+  after a human completes interactive activation at an operator console
+  gate, and a package-ready snapshot proven by actually building and
+  verifying a signed `.vip` artifact); the physical host machine running
   the `standards-review-local` self-hosted runner (same host already
   running the `VITechnologies/SandboxSBOMReporting` runner, as a separate,
   independently-registered runner instance).
-- Runtime dependencies: NI LabVIEW + VIPM (on provisioned VMs); Docker (for
-  the containerized pipelines); `gh` CLI + GitHub Actions (throughout);
-  PowerShell 7+ and Python 3.11+ (cross-platform script runtime).
+- Runtime dependencies: NI LabVIEW + VIPM (on provisioned VMs, activated
+  only via human-driven interactive steps, never automated -- see
+  REQ-018/REQ-019 in [[Software-Requirements-Specification]]);
+  Docker (for the containerized pipelines); `gh` CLI + GitHub Actions
+  (throughout); PowerShell 7+ and Python 3.11+ (cross-platform script
+  runtime); VirtualBox + VBoxManage (VM lifecycle control); pywinrm (guest
+  command dispatch for the Windows family).
+- Active verification, not passive status mirroring: `vm-fleet-status.yml`
+  independently re-derives each tracked VM's real GitHub Actions runner
+  registration and VirtualBox power state on a 30-minute schedule, rather
+  than trusting `runner-inventory.json`'s own self-logged status --
+  deliberately designed this way after a live incident where a
+  self-reported "success" masked a runner registered under the wrong name
+  (REQ-020 in [[Software-Requirements-Specification]]).
 
 ## Correspondence And Rationale
 
