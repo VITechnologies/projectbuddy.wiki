@@ -17,7 +17,7 @@ rendered as a table here for wiki/Obsidian readability.
 | REQ-008 | Test-ToolchainPresence.ps1 has no side effects | [[Software-Requirements-Specification]] | Medium | TEST-008 | Code review (script's own docstring) | `scripts/Test-ToolchainPresence.ps1` | Verified (manual) |
 | REQ-009 | Test-SbomArtifact.ps1 distinct exit codes 1/2/3 | [[Software-Requirements-Specification]] | Medium | TEST-009 | Code review (script's own docstring); exercised informally in CI history | `Test-SbomArtifact.ps1` | Verified (manual) |
 | REQ-010 | Branch governance follows GitFlow per ADR-0001 | [[Software-Requirements-Specification]] | High | TEST-010 | Live: `v0.3.9`/`v0.3.10` cut via full release/* flow | `docs/release/release-procedure.md`, `docs/architecture/adr/ADR-0001-adopt-gitflow-for-release-governance.md` | Verified (live) |
-| REQ-011 | Compliance claims carry a version stamp | [[Software-Requirements-Specification]] | High | TEST-011 | Live: `standards-compliance-recheck.yml` run `42196529270` | `docs/architecture/standards-compliance.md` | Verified (live) |
+| REQ-011 | Compliance claims carry a version stamp | [[Software-Requirements-Specification]] | High | TEST-011 | Reproducible via `standards-compliance-recheck.yml`'s compare step (re-runnable `workflow_dispatch`, not a one-time run) | `docs/architecture/standards-compliance.md` | Verified (live) |
 | REQ-012 | Re-certification check never auto-updates the stamp | [[Software-Requirements-Specification]] | High | TEST-012 | Code review (no write path exists) | `.github/workflows/standards-compliance-recheck.yml` | Verified (manual) |
 | REQ-013 | Installer media fail-closed on SHA-256 mismatch before attach | [[Software-Requirements-Specification]] | High | TEST-013 | Code review of the `install-vipm` phase's `sha256sum` comparison | `.github/workflows/provision-windows-labview-vm.yml` | Verified (manual) |
 | REQ-014 | VM shutdown: WinRM -> ACPI -> hard poweroff fallback order | [[Software-Requirements-Specification]] | High | TEST-014 | Code review; documented live reliability finding in the step's own comments | `.github/workflows/provision-windows-labview-vm.yml` "Attach Installer Media And Restart" step | Verified (manual) |
@@ -39,6 +39,6 @@ rendered as a table here for wiki/Obsidian readability.
 
 ## Status legend
 
-- **Verified (live)**: directly observed working via a real, dispatched run this session (not a unit test suite yet -- see `repo-standards-review`'s Coverage gate, `VITechnologies/projectbuddy#8`, which is tracking adding real automated test coverage).
+- **Verified (live)**: directly observed working via a real dispatch/run, pointing at a durable, re-checkable artifact (an issue, an immutable release tag, or a re-runnable workflow's own logic) -- never at a bare, ephemeral workflow run ID as if that one past run were itself the permanent proof. Not a unit test suite yet -- see `repo-standards-review`'s Coverage gate, `VITechnologies/projectbuddy#8`, which is tracking adding real automated test coverage.
 - **Verified (manual)**: confirmed true by reading the actual code/docs, but no automated regression test exists yet to catch a future regression.
 - **Planned**: documented intent, not yet independently verified even manually beyond the doc text itself.

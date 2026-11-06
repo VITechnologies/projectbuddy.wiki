@@ -116,6 +116,14 @@ stakeholders and concerns, and retained decision rationale.
   [[Requirements-Traceability-Matrix]] for the full `REQ-### -> component`
   linkage.
 - Decision rationale: see the ADR Index below.
+- Spec-to-CI wiring: `repo-standards-review`'s scanner expects a plain
+  checkout, not a separate wiki repo -- resolved in `v0.3.11` by
+  `standards-assurance-scan.yml`, which clones this wiki at scan time,
+  copies this Architecture Packet to `docs/architecture/overview.md` and
+  the SRS/RTM to `docs/requirements/`, then runs the real assurance
+  pipeline against that assembled checkout. That copy is ephemeral
+  (scan-time only, never committed); this wiki remains the one real
+  source of truth.
 - Known tradeoffs: `standards-review-local` binds one specific gate
   (compliance re-certification) to one physical machine's private
   credentials and PDF corpus -- deliberately kept off the public
