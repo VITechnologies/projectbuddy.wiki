@@ -36,6 +36,8 @@ rendered as a table here for wiki/Obsidian readability.
 | REQ-027 | LVLIBP release dependencies require full immutable-release + attestation verification | [[Software-Requirements-Specification]] | High | TEST-027 | Code review of the full attestation/tag/manifest/asset cross-match chain | `internal/Pipeline.Stages.ps1` `Invoke-LvlibpReleaseDependencyStage` module | Verified (manual) |
 | REQ-028 | Native pipeline never gates on Grype's own findings | [[Software-Requirements-Specification]] | Medium | TEST-028 | Code review of the explicit `not-gated` stage status | `internal/Pipeline.Stages.ps1` `Invoke-PipelineScanStage` module | Verified (manual) |
 | REQ-029 | Both container pipelines gate on Grype severity via GRYPE_FAIL_ON | [[Software-Requirements-Specification]] | Medium | TEST-029 | Code review of both pipelines' own documented env-var gate enforcement | `docker/linux-sbom/linux_sbom_pipeline.py`, `docker/windows-sbom/windows_sbom_pipeline.ps1` modules | Verified (manual) |
+| REQ-030 | add-project.yml upserts exactly one entry per project name | [[Software-Requirements-Specification]] | High | TEST-030 | Code review of the name-keyed lookup and replace-in-place/append logic | `.github/workflows/add-project.yml` upsert step | Verified (manual) |
+| REQ-031 | Issues-enablement side effect never fails registration | [[Software-Requirements-Specification]] | Medium | TEST-031 | Code review of the warning-only, never-exit-1 per-repo fallback | `.github/workflows/add-project.yml` "Enable Issue Tracking on Referenced Repos" step | Verified (manual) |
 
 ## Status legend
 
