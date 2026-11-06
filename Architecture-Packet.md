@@ -63,9 +63,12 @@ stakeholders and concerns, and retained decision rationale.
 | `vm/windows-labview/provisioning-manifest.json` | VM provisioning | Versioned schema (`sandbox-sbom-reporting/windows-labview-provisioning@1`) pinning the exact ISO/VIPM/LabVIEW/Actions-runner/PowerShell/NSSM binary hashes this pipeline is proven against |
 | `runner-inventory.example.json` | VM provisioning | Versioned schema (`vm-provisioning/windows-labview-runner-inventory@3`) a fork copies to track its own real, fork-local VM/runner fleet |
 | `package-vagrant-box.py`, `build-activation-receipt.py`, `verify-*-receipt.py` (Ubuntu-LabVIEW) | VM provisioning | Snapshot-based appliance lifecycle: base -> activated -> package-ready, each transition produces and independently verifies a receipt |
-| `Run-Pipeline.ps1`/`.sh` | Native SBOM pipeline | Orchestrate checkout, VIPM, build, and report stages for one project |
-| `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library of SBOM-building helpers |
-| `linux_sbom_pipeline.py`, `windows_sbom_pipeline.ps1` | Containerized SBOM pipeline | In-container equivalents of the native pipeline |
+| `Run-Pipeline.ps1`/`.sh` | Native SBOM pipeline | Orchestrate checkout, VIPM manifest/SBOM/scan/publish stages for one project ([[Software-Requirements-Specification|REQ-022 through REQ-028]] in the SRS) |
+| `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library: DT-mode resolution/readiness, `pipeline-run.json` lifecycle, VIPM build/package helpers |
+| `internal/Pipeline.Stages.ps1` | Native SBOM pipeline | The 8 ordered per-project stage functions (checkout, source-checkout, LVLIBP dependency fetch, manifest, SBOM, Grype scan, policy gate, DT publish) |
+| `vipm-exit-codes.json`, `pipeline-config.schema.json` | Native + Containerized SBOM pipeline | Shared VIPM CLI exit-code/remediation lookup and project-config JSON Schema, both mounted into the container images too |
+| `linux_sbom_pipeline.py`, `windows_sbom_pipeline.ps1` | Containerized SBOM pipeline | In-container equivalents of the native pipeline's SBOM-producing stages, each with its own complete environment-variable-driven contract ([[Software-Requirements-Specification|REQ-029]]) |
+| `Build-LvlibpCandidate.ps1` | Containerized SBOM pipeline | Narrow, single-purpose script building one hosted `.lvlibp` candidate for the `dependencies` repo's own CI, not part of the general pipeline flow |
 | `Add-Project.ps1` | Project registration | Local validation + `gh workflow run add-project.yml` dispatch |
 | `New-HumanEscalation.ps1` | Human escalation | Idempotent create/update of a structured escalation issue |
 | `Get-HumanEscalations.ps1` | Human escalation | Cross-repo dashboard of open escalations |
