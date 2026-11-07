@@ -208,3 +208,4 @@ stakeholders and concerns, and retained decision rationale.
 ## ADR Index
 
 - `ADR-0001`: Adopt GitFlow for release governance (`docs/architecture/adr/ADR-0001-adopt-gitflow-for-release-governance.md`, in the main repo, not this wiki -- see [[Home]] for why ADRs stay there while this packet and the SRS/RTM live here).
+- `ADR-0002`: Adopt ephemeral-container LUnit test execution as a release gate (`docs/architecture/adr/ADR-0002-adopt-ephemeral-container-lunit-release-gate.md`). Modeled on `ni/labview-icon-editor#575`; replaces persistent-VM GUI-activation as this gate's proof of real LabVIEW test execution, without retiring the persistent-VM family. Implementation deferred to a post-release milestone (`#87`).

@@ -38,4 +38,5 @@ solo-maintainer workflow with no second reviewer for wiki changes.
 ## Related (lives in the main repo, not this wiki)
 
 - `docs/architecture/adr/ADR-0001-adopt-gitflow-for-release-governance.md`
+- `docs/architecture/adr/ADR-0002-adopt-ephemeral-container-lunit-release-gate.md`
 - `docs/architecture/standards-compliance.md`
