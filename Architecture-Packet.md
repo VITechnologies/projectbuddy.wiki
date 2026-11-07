@@ -98,20 +98,25 @@ stakeholders and concerns, and retained decision rationale.
   lifecycle -- a base snapshot, an operator-activated snapshot reached only
   after a human completes interactive activation at an operator console
   gate, and an intended package-ready snapshot that would be proven by
-  actually building and verifying a signed `.vip` artifact -- **no phase
-  of this lifecycle is currently reachable via a real dispatch, not just
-  the package-ready snapshot**: `provision-ubuntu-vm.yml`'s unconditional
-  "Validate Dispatch Contract" step (no `if:` guard, runs before every
-  phase) calls `.github/scripts/validate-vm-provisioning-dispatch.py`,
-  which does not exist, so every phase (`validate`, `inspect-public`,
-  `console-fingerprint`, `repair-ssh-console`, `restart-public`,
-  `resume-public`, `repair-public`, `provision-public`,
-  `complete-activation`, and `package-build`, the last of which also
-  calls the separately-missing `vm/ubuntu-labview/build-vip-package.sh`)
-  fails immediately at that first step on a real dispatch -- confirmed by
-  this workflow having zero total runs, ever, on either
-  `VITechnologies/projectbuddy` or `svelderrainruiz/projectbuddy`
-  (`VITechnologies/projectbuddy#62`, open)); the physical host machine
+  actually building and verifying a signed `.vip` artifact. Every phase
+  of this lifecycle previously failed immediately via an unconditional
+  "Validate Dispatch Contract" step (no `if:` guard) calling
+  `.github/scripts/validate-vm-provisioning-dispatch.py`, a genuinely
+  generic script dropped during the original engine extraction -- this
+  workflow had zero total runs, ever, on either
+  `VITechnologies/projectbuddy` or `svelderrainruiz/projectbuddy` before
+  `v0.3.28` restored the missing script. **Dispatch-proven as of
+  `v0.3.28`**: a real `validate`-phase dispatch
+  (`VITechnologies/projectbuddy` run `42335965127`, the first ever
+  successful dispatch of this workflow) now passes the dispatch-contract
+  check and proceeds into the real dry-run adapter plan. `package-build`
+  remains blocked by design, not by a missing file: it calls
+  `vm/ubuntu-labview/build-vip-package.sh`, which hardcodes a real
+  VI-Technologies project and is deliberately consumer-vendored, never
+  part of the generic engine (`VITechnologies/projectbuddy#62`); the
+  intermediate phases (`provision-public`, `complete-activation`, etc.)
+  have not yet each been individually re-dispatch-proven the same way
+  the `validate` phase has; the physical host machine
   running the `standards-review-local` self-hosted runner (same host
   already running the `VITechnologies/SandboxSBOMReporting` runner, as a
   separate, independently-registered runner instance).
