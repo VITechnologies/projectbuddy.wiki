@@ -60,6 +60,7 @@ stakeholders and concerns, and retained decision rationale.
 | Standards compliance (`docs/architecture/`, this wiki, `standards-compliance-recheck.yml`, `standards-assurance-scan.yml`) | Stamp and re-check this repo's compliance against `repo-standards-review` | Markdown, GitHub Actions, self-hosted runner |
 | Release automation (`.github/workflows/release.yml`) | Tag and publish a GitHub Release (draft-first) from a matching `CHANGELOG.md` section | GitHub Actions, `gh` CLI |
 | Agent orientation (`.github/skills/projectbuddy-identity/`) | Orients an AI coding agent/session on what this repo is, its consumption model, and known open threads | Markdown, YAML (agent-platform skill format) |
+| LUnit release gate (planned, `#87`; see `ADR-0002`) | Build a fresh ephemeral Windows/Linux LabVIEW container, deploy LUnit/LUnit CLI packages (no VIPM), run `ni/labview-icon-editor`'s test suite via `LabVIEWCLI`, and gate releases on a passing JUnit report -- replaces persistent-VM GUI-activation as this engine's proof of real LabVIEW test execution, without retiring the VM families | Docker, `nationalinstruments/labview` images, `LabVIEWCLI`, GitHub Actions |
 
 ## Component View
 
