@@ -106,10 +106,14 @@ stakeholders and concerns, and retained decision rationale.
   workflow had zero total runs, ever, on either
   `VITechnologies/projectbuddy` or `svelderrainruiz/projectbuddy` before
   `v0.3.28` restored the missing script. **Dispatch-proven as of
-  `v0.3.28`**: a real `validate`-phase dispatch
-  (`VITechnologies/projectbuddy` run `42335965127`, the first ever
-  successful dispatch of this workflow) now passes the dispatch-contract
-  check and proceeds into the real dry-run adapter plan. `package-build`
+  `v0.3.28`**: the restored script's own phase/UUID/path/port validation
+  logic now reliably passes a `validate`-phase dispatch and proceeds
+  into the real dry-run adapter plan (the reproducible mechanism is the
+  restored script's own code, verifiable via `provision-ubuntu-vm.yml`
+  re-dispatch any time -- a one-off historical run ID is not cited here
+  as the proof, consistent with this SRS's own evidence-citation
+  principle; one real `validate`-phase dispatch did confirm this
+  live the same day the script was restored). `package-build`
   remains blocked by design, not by a missing file: it calls
   `vm/ubuntu-labview/build-vip-package.sh`, which hardcodes a real
   VI-Technologies project and is deliberately consumer-vendored, never
@@ -144,7 +148,16 @@ stakeholders and concerns, and retained decision rationale.
   consuming fork's own real, committed `runner-inventory.json`; in this
   public engine repo itself, where no real inventory is ever committed by
   design, the schedule finds nothing to verify and cleanly no-ops rather
-  than failing.
+  than failing (live-verified: `VITechnologies/projectbuddy` run
+  `42338120277`, success, empty matrix). The fork
+  (`svelderrainruiz/projectbuddy`) hits a different, distinct gap on the
+  same schedule: it has no `vm-provisioner`-labeled self-hosted runner
+  registered at all (only `standards-review-local`), so each scheduled
+  run queues and GitHub cancels it before it ever starts -- the same
+  root cause as the already-documented `standards-review-local`/
+  `standards-compliance-recheck.yml` pattern, just for a different
+  runner label and workflow, and not yet disclosed anywhere for this
+  specific workflow before now.
 
 ## Correspondence And Rationale
 
@@ -153,7 +166,8 @@ stakeholders and concerns, and retained decision rationale.
   linkage.
 - Decision rationale: see the ADR Index below.
 - Spec-to-CI wiring: `repo-standards-review`'s scanner expects a plain
-  checkout, not a separate wiki repo -- resolved in `v0.3.11` by
+  checkout, not a separate wiki repo -- resolved between `v0.3.10` and
+  `v0.3.13` (commit `c3a36ae`) by
   `standards-assurance-scan.yml`, which clones this wiki at scan time,
   copies this Architecture Packet to `docs/architecture/overview.md` and
   the SRS/RTM to `docs/requirements/`, then runs the real assurance
