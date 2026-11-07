@@ -44,7 +44,7 @@ stakeholders and concerns, and retained decision rationale.
 | Container | Responsibility | Technology |
 | --- | --- | --- |
 | VM provisioning (`vm/windows-labview/`, `vm/ubuntu-labview/`) | Create, register, and track self-hosted build/test VMs as GitHub Actions runners | PowerShell, Bash, Python, VirtualBox, NSIS |
-| Native SBOM pipeline (root `Run-*.ps1/.sh`, `Build-Sbom.ps1`, `internal/`) | Run the LabVIEW build-and-report pipeline directly on a self-hosted runner | PowerShell, Python |
+| Native SBOM pipeline (root `Run-Pipeline.ps1`, `Build-Sbom.ps1`, `internal/`) | Run the LabVIEW build-and-report pipeline directly on a self-hosted Windows runner (no Linux equivalent exists in this repo; `Run-Pipeline.sh` is a separate, unrelated LabVIEWCLI MassCompile/VI Analyzer tool for NI's own example VIs, not a SBOM pipeline) | PowerShell, Python |
 | Containerized SBOM pipeline (`docker/linux-sbom/`, `docker/windows-sbom/`) | Run the same pipeline inside a container image | Docker, PowerShell, Python |
 | Project registration (`add-project.yml`, `Add-Project.ps1`) | Validate and upsert a project's pipeline config into a consumer's repository variables | GitHub Actions, Python, PowerShell |
 | Human escalation (`New-HumanEscalation.ps1`, `Get-HumanEscalations.ps1`) | Create/update structured, labeled GitHub issues for agent-unsolvable blockers | PowerShell, `gh` CLI |
@@ -63,7 +63,8 @@ stakeholders and concerns, and retained decision rationale.
 | `vm/windows-labview/provisioning-manifest.json` | VM provisioning | Versioned schema (`sandbox-sbom-reporting/windows-labview-provisioning@1`) pinning the exact ISO/VIPM/LabVIEW/Actions-runner/PowerShell/NSSM binary hashes this pipeline is proven against |
 | `runner-inventory.example.json` | VM provisioning | Versioned schema (`vm-provisioning/windows-labview-runner-inventory@3`) a fork copies to track its own real, fork-local VM/runner fleet |
 | `package-vagrant-box.py`, `build-activation-receipt.py`, `verify-*-receipt.py` (Ubuntu-LabVIEW) | VM provisioning | Snapshot-based appliance lifecycle: base -> activated -> package-ready, each transition produces and independently verifies a receipt |
-| `Run-Pipeline.ps1`/`.sh` | Native SBOM pipeline | Orchestrate checkout, VIPM manifest/SBOM/scan/publish stages for one project ([[Software-Requirements-Specification|REQ-022 through REQ-028]] in the SRS) |
+| `Run-Pipeline.ps1` | Native SBOM pipeline | Orchestrate checkout, VIPM manifest/SBOM/scan/publish stages for one project, Windows only ([[Software-Requirements-Specification|REQ-022 through REQ-028]] in the SRS) |
+| `Run-Pipeline.sh` | Not part of the SBOM pipeline | A separate, unrelated Linux LabVIEWCLI MassCompile/VI Analyzer tool for NI's own open-source example VIs, analysis-only per its own header comment -- not a native-pipeline counterpart to `Run-Pipeline.ps1`; the Linux-capable SBOM path is the Containerized SBOM pipeline (`docker/linux-sbom/`) |
 | `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library: DT-mode resolution/readiness, `pipeline-run.json` lifecycle, VIPM build/package helpers |
 | `internal/Pipeline.Stages.ps1` | Native SBOM pipeline | The 8 ordered per-project stage functions (checkout, source-checkout, LVLIBP dependency fetch, manifest, SBOM, Grype scan, policy gate, DT publish) |
 | `vipm-exit-codes.json`, `pipeline-config.schema.json` | Native + Containerized SBOM pipeline | Shared VIPM CLI exit-code/remediation lookup and project-config JSON Schema, both mounted into the container images too |
@@ -90,11 +91,15 @@ stakeholders and concerns, and retained decision rationale.
   dispatch-proven; Ubuntu 24.04 + LabVIEW/VIPM: snapshot-based appliance
   lifecycle -- a base snapshot, an operator-activated snapshot reached only
   after a human completes interactive activation at an operator console
-  gate, and a package-ready snapshot proven by actually building and
-  verifying a signed `.vip` artifact); the physical host machine running
-  the `standards-review-local` self-hosted runner (same host already
-  running the `VITechnologies/SandboxSBOMReporting` runner, as a separate,
-  independently-registered runner instance).
+  gate, and an intended package-ready snapshot that would be proven by
+  actually building and verifying a signed `.vip` artifact -- **currently
+  not reachable**: `provision-ubuntu-vm.yml` has zero successful
+  dispatches and its `package-build` phase calls
+  `vm/ubuntu-labview/build-vip-package.sh`, which does not exist
+  (`VITechnologies/projectbuddy#62`, open)); the physical host machine
+  running the `standards-review-local` self-hosted runner (same host
+  already running the `VITechnologies/SandboxSBOMReporting` runner, as a
+  separate, independently-registered runner instance).
 - Runtime dependencies: NI LabVIEW (on provisioned VMs, activated only
   via human-driven interactive steps, never automated -- see
   REQ-018/REQ-019 in [[Software-Requirements-Specification]]) + VIPM
