@@ -26,10 +26,14 @@ and the compliance stamp stay there instead of here).
 
 ## Process
 
-Spec-first going forward: a new `REQ-###` requirement should be added (via
-a local git branch in this wiki repo, reviewed, then pushed to `master`)
+Spec-first going forward: a new `REQ-###` requirement should be added
 *before* the corresponding code change is made in the main repo -- not
-only retroactively documenting what already exists.
+only retroactively documenting what already exists. **In practice, every
+wiki commit to date has been pushed directly to `master`** (confirmed via
+`git log --all`: zero branches other than `master` exist in this wiki's
+history) -- the branch-then-push-reviewed model this page originally
+described has not actually been exercised, since this is currently a
+solo-maintainer workflow with no second reviewer for wiki changes.
 
 ## Related (lives in the main repo, not this wiki)
 

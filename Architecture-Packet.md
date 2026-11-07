@@ -29,13 +29,21 @@ stakeholders and concerns, and retained decision rationale.
 
 - External actors: the fork owner (operator) dispatching workflows and
   reviewing escalations; contributors opening PRs against `feature/*`
-  branches.
+  branches (per `ADR-0001`'s documented GitFlow model; in practice, recent
+  work has also used more specific topic-branch names like
+  `round6-semantic-audit-fixes` for the same `feature/*`-equivalent role).
 - Upstream systems: `svelderrainruiz/repo-standards-review` (the
   authoritative compliance standard this repo is assessed against);
   GitHub itself (Actions, Issues, Releases, Wiki).
 - Downstream systems: consumer repositories (e.g.
   `VITechnologies/SandboxSBOMReporting`) that pin this engine's reusable
-  workflows/scripts at a specific release SHA; self-hosted runner VMs
+  workflows/scripts -- a release commit SHA for the one genuinely
+  `workflow_call`-consumable workflow (`toolchain-smoke-test.yml`) and
+  directly-invoked scripts, or a vendored copy for `workflow_dispatch`-only
+  workflows (see README's Consumption model); not always a *tagged*
+  release specifically -- e.g. `SandboxSBOMReporting`'s separate
+  `PROJECTBUDDY_VM_REF` pins a descriptively-labeled, untagged commit SHA;
+  self-hosted runner VMs
   (Windows+LabVIEW, Ubuntu+LabVIEW) this engine provisions; the NI
   LabVIEW/VIPM toolchain those VMs run.
 
@@ -44,12 +52,14 @@ stakeholders and concerns, and retained decision rationale.
 | Container | Responsibility | Technology |
 | --- | --- | --- |
 | VM provisioning (`vm/windows-labview/`, `vm/ubuntu-labview/`) | Create, register, and track self-hosted build/test VMs as GitHub Actions runners | PowerShell, Bash, Python, VirtualBox, NSIS |
-| Native SBOM pipeline (root `Run-Pipeline.ps1`, `Build-Sbom.ps1`, `internal/`) | Run the LabVIEW build-and-report pipeline directly on a self-hosted Windows runner (no Linux equivalent exists in this repo; `Run-Pipeline.sh` is a separate, unrelated LabVIEWCLI MassCompile/VI Analyzer tool for NI's own example VIs, not a SBOM pipeline) | PowerShell, Python |
-| Containerized SBOM pipeline (`docker/linux-sbom/`, `docker/windows-sbom/`) | Run the same pipeline inside a container image | Docker, PowerShell, Python |
+| Native SBOM pipeline (root `Run-Pipeline.ps1`, `Build-Sbom.ps1`, `internal/`, `Test-SbomArtifact.ps1`, `Test-Environment.ps1`) | Run the LabVIEW build-and-report pipeline directly on a self-hosted Windows runner (no Linux equivalent exists in this repo; `Run-Pipeline.sh` is a separate, unrelated LabVIEWCLI MassCompile/VI Analyzer tool for NI's own example VIs, not a SBOM pipeline) | PowerShell, Python |
+| Containerized SBOM pipeline (`docker/linux-sbom/`, `docker/windows-sbom/`, root `Run-LinuxSbom.ps1`/`Run-WindowsSbom.ps1` host-side launchers) | Run the same pipeline inside a container image | Docker, PowerShell, Python |
 | Project registration (`add-project.yml`, `Add-Project.ps1`) | Validate and upsert a project's pipeline config into a consumer's repository variables | GitHub Actions, Python, PowerShell |
 | Human escalation (`New-HumanEscalation.ps1`, `Get-HumanEscalations.ps1`) | Create/update structured, labeled GitHub issues for agent-unsolvable blockers | PowerShell, `gh` CLI |
 | Repo onboarding (`Enable-RepoIssueTracking.ps1`) | Idempotently enable Issues + seed the escalation label on a repo | PowerShell, `gh` CLI |
-| Standards compliance (`docs/architecture/`, this wiki, `standards-compliance-recheck.yml`) | Stamp and re-check this repo's compliance against `repo-standards-review` | Markdown, GitHub Actions, self-hosted runner |
+| Standards compliance (`docs/architecture/`, this wiki, `standards-compliance-recheck.yml`, `standards-assurance-scan.yml`) | Stamp and re-check this repo's compliance against `repo-standards-review` | Markdown, GitHub Actions, self-hosted runner |
+| Release automation (`.github/workflows/release.yml`) | Tag and publish a GitHub Release (draft-first) from a matching `CHANGELOG.md` section | GitHub Actions, `gh` CLI |
+| Agent orientation (`.github/skills/projectbuddy-identity/`) | Orients an AI coding agent/session on what this repo is, its consumption model, and known open threads | Markdown, YAML (agent-platform skill format) |
 
 ## Component View
 
@@ -60,7 +70,9 @@ stakeholders and concerns, and retained decision rationale.
 | `provision-windows-guest.py` | VM provisioning | WinRM command dispatcher: `shutdown-guest`, `wait-ready` (real round-trip, not bare TCP), `install-vipm`, `install-labview`, `register-runner` |
 | `vnc-bootstrap.py`, `vnc-console.sh` | VM provisioning | VNC-based bootstrap/console access to a guest VM; configures WinRM on a fresh Windows guest without relying on `FirstLogonCommands` surviving a restart |
 | `winrm-setup-installer.nsi`, `host-bootstrap-installer.nsi` | VM provisioning | NSIS-compiled, non-interactively-runnable bootstrap installers with structural-determinism logging (see `.github/skills/nsis-host-installers/SKILL.md`) |
-| `vm/windows-labview/provisioning-manifest.json` | VM provisioning | Versioned schema (`sandbox-sbom-reporting/windows-labview-provisioning@1`) pinning the exact ISO/VIPM/LabVIEW/Actions-runner/PowerShell/NSSM binary hashes this pipeline is proven against |
+| `vm/windows-labview/winrm-service-bootstrap-installer.nsi` | VM provisioning | Research prototype (not yet wired into any workflow) for a genuine Windows-Service-based WinRM bootstrap alternative to `FirstLogonCommands`/RunOnce, which issue #191's own closing comment found did not survive a Windows-Update-triggered restart |
+| `Test-RunnerAdministrator.ps1` | VM provisioning | Windows-only helper checking whether the current identity is a local Administrator; no current caller anywhere in this repo (standalone utility) |
+| `vm/windows-labview/provisioning-manifest.json` | VM provisioning | Versioned schema (`projectbuddy/windows-labview-provisioning@1`) pinning the exact ISO/VIPM/LabVIEW/Actions-runner/PowerShell/NSSM binary hashes this pipeline is proven against |
 | `runner-inventory.example.json` | VM provisioning | Versioned schema (`vm-provisioning/windows-labview-runner-inventory@3`) a fork copies to track its own real, fork-local VM/runner fleet |
 | `vm/windows-labview/batch-provision.sh` | VM provisioning | Serially provisions every `"status": "queued"` entry in `runner-inventory.json` through `register-runner`, with bounded per-VM retry and automatic VNC-console pop-open at `ready-for-activation`; does not yet pass per-VM `guest_hostname`/`guest_full_name` (`VITechnologies/projectbuddy#69`, open) |
 | `Register-WindowsRunner.ps1` | VM provisioning | Re-registers a Windows self-hosted GitHub Actions runner service (plan-by-default, requires explicit authorization + `-Run` to mutate) |
@@ -70,16 +82,21 @@ stakeholders and concerns, and retained decision rationale.
 | `Run-Pipeline.sh` | Not part of the SBOM pipeline | A separate, unrelated Linux LabVIEWCLI MassCompile/VI Analyzer tool for NI's own open-source example VIs, analysis-only per its own header comment -- not a native-pipeline counterpart to `Run-Pipeline.ps1`; the Linux-capable SBOM path is the Containerized SBOM pipeline (`docker/linux-sbom/`) |
 | `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library: DT-mode resolution/readiness, `pipeline-run.json` lifecycle, VIPM build/package helpers, plus the `build.packages` VI-package stage (`Resolve-PackageBuildPlan`) |
 | `internal/Pipeline.Stages.ps1` | Native SBOM pipeline | The 6 ordered per-project stage functions (checkout, source-checkout, LVLIBP dependency fetch, manifest, SBOM, Grype scan); `Publish-DependencyTrack` runs upload/metrics then calls the `Test-PipelinePolicyGate` helper as its own last step (not a separate preceding stage) |
-| `Test-SbomArtifact.ps1` | Native SBOM pipeline | Verifies a downloaded pipeline artifact against its run record, project config, and `vipm.toml` (REQ-009/REQ-025 consumer) |
+| `Test-SbomArtifact.ps1` | Native SBOM pipeline | Verifies a downloaded pipeline artifact against its run record, project config, and `vipm.toml` (REQ-009/REQ-025 consumer); real Pester fixture tests cover all 3 documented failure classes (`scripts/tests/Test-SbomArtifact.Tests.ps1`) |
 | `scripts/Test-ToolchainPresence.ps1`, `.github/workflows/toolchain-smoke-test.yml` | Native SBOM pipeline | Reports whether named command-line tools are present/resolved on PATH; `toolchain-smoke-test.yml` is this engine's one `workflow_call`-consumable workflow and the canonical `uses:@sha` pin example (REQ-008) |
-| `scripts/Convert-VipbJson.py` | Native SBOM pipeline | Inspects/declaratively patches `.vipb` XML without hand-editing; the only unit-tested code in this repo |
+| `scripts/Convert-VipbJson.py` | Native SBOM pipeline | Inspects/declaratively patches `.vipb` XML without hand-editing; unit-tested (`scripts/tests/test_convert_vipb_json.py`) |
+| `Test-Environment.ps1` | Native SBOM pipeline | Enterprise environment/toolchain auditor validating PowerShell, SVN, Git, VIPM, Syft, Grype, and critical API credentials against minimum version thresholds; no current caller anywhere in this repo (standalone operator utility) |
 | `vipm-exit-codes.json`, `pipeline-config.schema.json` | Native + Containerized SBOM pipeline | Shared VIPM CLI exit-code/remediation lookup and project-config JSON Schema, both mounted into the container images too -- actually validated against by `Run-Pipeline.ps1`, `Add-Project.ps1`, and `docker/windows-sbom/windows_sbom_pipeline.ps1`; `docker/linux-sbom/linux_sbom_pipeline.py`'s `load_config()` does its own separate, narrower inline validation instead of validating against this schema |
 | `linux_sbom_pipeline.py`, `windows_sbom_pipeline.ps1` | Containerized SBOM pipeline | In-container equivalents of the native pipeline's SBOM-producing stages, each with its own complete environment-variable-driven contract ([[Software-Requirements-Specification|REQ-029]]) |
+| `Run-LinuxSbom.ps1`, `Run-WindowsSbom.ps1` | Containerized SBOM pipeline | Host-side launchers: build the respective container image fresh (no cache) from a resolved digest, mount this repository, and run the in-container pipeline; no project is selected by default |
+| `docker/windows-sbom/Install-VerifiedNugetPackage.ps1` | Containerized SBOM pipeline | Generic, reusable SHA-512-verify-then-extract helper for any `.nupkg`; restored in `VITechnologies/projectbuddy#76` after an incorrect v0.3.24 removal (a real consumer, `SandboxSBOMReporting`, independently depends on it); real Pester tests (`scripts/tests/Install-VerifiedNugetPackage.Tests.ps1`) |
 | `Build-LvlibpCandidate.ps1` | Containerized SBOM pipeline | Narrow, single-purpose script building one hosted `.lvlibp` candidate for the `dependencies` repo's own CI, not part of the general pipeline flow |
 | `Add-Project.ps1` | Project registration | Local schema/TOML validation + `gh workflow run add-project.yml` dispatch; also calls a consumer-authored credential-reference validator and runtime validator by convention (`.github/scripts/validate-project-registration.py`, `.github/scripts/project_runtime.py`), deliberately not published in this engine itself since each consumer's credential/runtime rules differ (`$WorkspaceRoot`'s own doc comment) |
-| `New-HumanEscalation.ps1` | Human escalation | Idempotent create/update of a structured escalation issue |
+| `New-HumanEscalation.ps1` | Human escalation | Idempotent create/update of a structured escalation issue; verifies an existing-issue match against the real issue body client-side (not just GitHub's search index) before treating it as "the" existing escalation |
 | `Get-HumanEscalations.ps1` | Human escalation | Cross-repo dashboard of open escalations |
-| `Enable-RepoIssueTracking.ps1` | Repo onboarding | Enable Issues + seed the `needs-human-decision` label |
+| `Enable-RepoIssueTracking.ps1` | Repo onboarding | Enable Issues + idempotently seed (via `gh label create --force`) the `needs-human-decision` label; a label-create failure is a real, surfaced error, never silently swallowed |
+| `.github/workflows/release.yml` | Release automation | `workflow_dispatch`-only: validates `vX.Y.Z` format, rejects a tag that already exists on the remote (via `git ls-remote`, not a local check -- `actions/checkout` doesn't fetch tags by default), extracts the matching `CHANGELOG.md` section to a file, and calls `gh release create --notes-file` (never splicing untrusted content into a `run:` script expression) |
+| `.github/skills/projectbuddy-identity/` | Agent orientation | `SKILL.md` + `agents/openai.yaml`: orients an AI agent on what this repo is, its consumption model, and known open threads (issue #188/#191/#280); kept in sync with the real workflow phase lists and `Run-Pipeline.sh`'s real identity as findings in this session's semantic audit repeatedly caught it drifting out of sync |
 
 ## Deployment View
 
@@ -126,7 +143,7 @@ stakeholders and concerns, and retained decision rationale.
   separate, independently-registered runner instance).
 - Runtime dependencies: NI LabVIEW (on provisioned VMs, activated only
   via human-driven interactive steps, never automated -- see
-  REQ-018/REQ-019 in [[Software-Requirements-Specification]]) + VIPM
+  REQ-018 in [[Software-Requirements-Specification]]) + VIPM
   (human-activated on Windows; on Ubuntu-LabVIEW, VIPM itself is
   activated non-interactively via `vipm activate --direct-vipm-io` as a
   deliberate, narrower automated exception, invoked unconditionally
@@ -180,6 +197,13 @@ stakeholders and concerns, and retained decision rationale.
   upstream's own CI token scope (see `docs/architecture/standards-compliance.md`'s
   living re-certification policy), at the cost of that check being
   unavailable on any fork that doesn't set up the same local runner.
+  **Evidence-strength caveat**: the physical-host and private-PDF-corpus
+  details themselves are operator-attested, not independently
+  re-verified by `standards-compliance-recheck.yml`/`standards-assurance-scan.yml`
+  -- those workflows verify the private-runner label dependency and
+  document ambient-credential use, but do not and cannot confirm which
+  specific physical machine or PDF corpus is actually behind the runner
+  that picks up the job.
 
 ## ADR Index
 
