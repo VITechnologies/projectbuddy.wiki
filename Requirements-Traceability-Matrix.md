@@ -42,6 +42,7 @@ rendered as a table here for wiki/Obsidian readability.
 | REQ-034 | Windows LUnit execution: pinned-commit suite, GitHub-hosted runner, SHA-256-verified packages, no VIPM, one named/lapsing waiver only (ADR-0003 Phase 1) | [[Software-Requirements-Specification]] | High | TEST-034 | Not yet implemented | Adapts `ni/labview-icon-editor#575` (reference design only, not proof); implementation tracked in `#87` | Planned |
 | REQ-035 | Linux LUnit feasibility spike (ADR-0003 Phase 2) -- investigative; outcome (a) feasible/satisfies REQ-036 pre-condition, (b) documented blocker, not release-gating either way | [[Software-Requirements-Specification]] | High | TEST-035 | Not yet implemented | No upstream reference; net-new spike, tracked in `#87` | Planned |
 | REQ-036 | Linux LUnit execution (post-spike): full self-contained restatement of REQ-034's conditions for Linux, gated on REQ-035 outcome (a) | [[Software-Requirements-Specification]] | High | TEST-036 | Not yet implemented | Gated on REQ-035; tracked in `#87` | Planned |
+| REQ-037 | Dedicated read-only decoding tool for `labview-benchmark-actor` capture output (schema `labview-benchmark-actor/launch-capture@1`), agent/operator diagnostic use only | [[Software-Requirements-Specification]] | Medium | TEST-037 | Not yet implemented | `docs/architecture/adr/ADR-0005-agentic-labview-benchmark-actor-capture-decoding.md`; implementation tracked in `#102` | Planned |
 
 ## Status legend
 
