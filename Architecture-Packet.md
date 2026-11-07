@@ -55,19 +55,25 @@ stakeholders and concerns, and retained decision rationale.
 
 | Component | Container | Responsibility |
 | --- | --- | --- |
-| `build-virtualbox.ps1`/`.sh` (Windows-LabVIEW) | VM provisioning | Create a VirtualBox VM from an explicit, no-default identity input set |
+| `build-virtualbox.ps1`/`.sh` (Windows-LabVIEW) | VM provisioning | Create a VirtualBox VM from an explicit identity input set (`VmName`/`BaseFolder`/`GuestFullName`/`GuestHostname` are mandatory with no default; a few non-identity parameters like the ISO path, guest username, and WinRM port have generic, non-fork-specific defaults) |
 | `build-virtualbox.ps1`/`.sh` (Ubuntu-LabVIEW) | VM provisioning | Same contract, dual Linux/Windows adapters so either host OS can orchestrate (REQ-021 in [[Software-Requirements-Specification]]) |
 | `provision-windows-guest.py` | VM provisioning | WinRM command dispatcher: `shutdown-guest`, `wait-ready` (real round-trip, not bare TCP), `install-vipm`, `install-labview`, `register-runner` |
 | `vnc-bootstrap.py`, `vnc-console.sh` | VM provisioning | VNC-based bootstrap/console access to a guest VM; configures WinRM on a fresh Windows guest without relying on `FirstLogonCommands` surviving a restart |
 | `winrm-setup-installer.nsi`, `host-bootstrap-installer.nsi` | VM provisioning | NSIS-compiled, non-interactively-runnable bootstrap installers with structural-determinism logging (see `.github/skills/nsis-host-installers/SKILL.md`) |
 | `vm/windows-labview/provisioning-manifest.json` | VM provisioning | Versioned schema (`sandbox-sbom-reporting/windows-labview-provisioning@1`) pinning the exact ISO/VIPM/LabVIEW/Actions-runner/PowerShell/NSSM binary hashes this pipeline is proven against |
 | `runner-inventory.example.json` | VM provisioning | Versioned schema (`vm-provisioning/windows-labview-runner-inventory@3`) a fork copies to track its own real, fork-local VM/runner fleet |
-| `package-vagrant-box.py`, `build-activation-receipt.py`, `verify-*-receipt.py` (Ubuntu-LabVIEW) | VM provisioning | Snapshot-based appliance lifecycle: base -> activated -> package-ready, each transition produces and independently verifies a receipt |
+| `vm/windows-labview/batch-provision.sh` | VM provisioning | Serially provisions every `"status": "queued"` entry in `runner-inventory.json` through `register-runner`, with bounded per-VM retry and automatic VNC-console pop-open at `ready-for-activation`; does not yet pass per-VM `guest_hostname`/`guest_full_name` (`VITechnologies/projectbuddy#69`, open) |
+| `Register-WindowsRunner.ps1` | VM provisioning | Re-registers a Windows self-hosted GitHub Actions runner service (plan-by-default, requires explicit authorization + `-Run` to mutate) |
+| `Register-WslRunnerKeepAlive.ps1` | VM provisioning | Creates a WSL-instance keep-alive scheduled task/shortcut on the runner host |
+| `package-vagrant-box.py`, `build-activation-receipt.py`, `verify-*-receipt.py` (Ubuntu-LabVIEW) | VM provisioning | Snapshot-based appliance lifecycle: base and activated transitions each produce and independently verify a receipt (`verify-base-receipt.py`, `build-activation-receipt.py`/`verify-activation-receipt.py`); the intended package-ready transition has no corresponding receipt verifier and `package-build` is non-functional in this engine repo (`VITechnologies/projectbuddy#62`) |
 | `Run-Pipeline.ps1` | Native SBOM pipeline | Orchestrate checkout, VIPM manifest/SBOM/scan/publish stages for one project, Windows only ([[Software-Requirements-Specification|REQ-022 through REQ-028]] in the SRS) |
 | `Run-Pipeline.sh` | Not part of the SBOM pipeline | A separate, unrelated Linux LabVIEWCLI MassCompile/VI Analyzer tool for NI's own open-source example VIs, analysis-only per its own header comment -- not a native-pipeline counterpart to `Run-Pipeline.ps1`; the Linux-capable SBOM path is the Containerized SBOM pipeline (`docker/linux-sbom/`) |
-| `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library: DT-mode resolution/readiness, `pipeline-run.json` lifecycle, VIPM build/package helpers |
-| `internal/Pipeline.Stages.ps1` | Native SBOM pipeline | The 8 ordered per-project stage functions (checkout, source-checkout, LVLIBP dependency fetch, manifest, SBOM, Grype scan, policy gate, DT publish) |
-| `vipm-exit-codes.json`, `pipeline-config.schema.json` | Native + Containerized SBOM pipeline | Shared VIPM CLI exit-code/remediation lookup and project-config JSON Schema, both mounted into the container images too |
+| `Build-Sbom.ps1` | Native SBOM pipeline | Dot-sourced library: DT-mode resolution/readiness, `pipeline-run.json` lifecycle, VIPM build/package helpers, plus the `build.packages` VI-package stage (`Resolve-PackageBuildPlan`) |
+| `internal/Pipeline.Stages.ps1` | Native SBOM pipeline | The 6 ordered per-project stage functions (checkout, source-checkout, LVLIBP dependency fetch, manifest, SBOM, Grype scan); `Publish-DependencyTrack` runs upload/metrics then calls the `Test-PipelinePolicyGate` helper as its own last step (not a separate preceding stage) |
+| `Test-SbomArtifact.ps1` | Native SBOM pipeline | Verifies a downloaded pipeline artifact against its run record, project config, and `vipm.toml` (REQ-009/REQ-025 consumer) |
+| `scripts/Test-ToolchainPresence.ps1`, `.github/workflows/toolchain-smoke-test.yml` | Native SBOM pipeline | Reports whether named command-line tools are present/resolved on PATH; `toolchain-smoke-test.yml` is this engine's one `workflow_call`-consumable workflow and the canonical `uses:@sha` pin example (REQ-008) |
+| `scripts/Convert-VipbJson.py` | Native SBOM pipeline | Inspects/declaratively patches `.vipb` XML without hand-editing; the only unit-tested code in this repo |
+| `vipm-exit-codes.json`, `pipeline-config.schema.json` | Native + Containerized SBOM pipeline | Shared VIPM CLI exit-code/remediation lookup and project-config JSON Schema, both mounted into the container images too -- actually validated against by `Run-Pipeline.ps1`, `Add-Project.ps1`, and `docker/windows-sbom/windows_sbom_pipeline.ps1`; `docker/linux-sbom/linux_sbom_pipeline.py`'s `load_config()` does its own separate, narrower inline validation instead of validating against this schema |
 | `linux_sbom_pipeline.py`, `windows_sbom_pipeline.ps1` | Containerized SBOM pipeline | In-container equivalents of the native pipeline's SBOM-producing stages, each with its own complete environment-variable-driven contract ([[Software-Requirements-Specification|REQ-029]]) |
 | `Build-LvlibpCandidate.ps1` | Containerized SBOM pipeline | Narrow, single-purpose script building one hosted `.lvlibp` candidate for the `dependencies` repo's own CI, not part of the general pipeline flow |
 | `Add-Project.ps1` | Project registration | Local schema/TOML validation + `gh workflow run add-project.yml` dispatch; also calls a consumer-authored credential-reference validator and runtime validator by convention (`.github/scripts/validate-project-registration.py`, `.github/scripts/project_runtime.py`), deliberately not published in this engine itself since each consumer's credential/runtime rules differ (`$WorkspaceRoot`'s own doc comment) |
@@ -92,10 +98,19 @@ stakeholders and concerns, and retained decision rationale.
   lifecycle -- a base snapshot, an operator-activated snapshot reached only
   after a human completes interactive activation at an operator console
   gate, and an intended package-ready snapshot that would be proven by
-  actually building and verifying a signed `.vip` artifact -- **currently
-  not reachable**: `provision-ubuntu-vm.yml` has zero successful
-  dispatches and its `package-build` phase calls
-  `vm/ubuntu-labview/build-vip-package.sh`, which does not exist
+  actually building and verifying a signed `.vip` artifact -- **no phase
+  of this lifecycle is currently reachable via a real dispatch, not just
+  the package-ready snapshot**: `provision-ubuntu-vm.yml`'s unconditional
+  "Validate Dispatch Contract" step (no `if:` guard, runs before every
+  phase) calls `.github/scripts/validate-vm-provisioning-dispatch.py`,
+  which does not exist, so every phase (`validate`, `inspect-public`,
+  `console-fingerprint`, `repair-ssh-console`, `restart-public`,
+  `resume-public`, `repair-public`, `provision-public`,
+  `complete-activation`, and `package-build`, the last of which also
+  calls the separately-missing `vm/ubuntu-labview/build-vip-package.sh`)
+  fails immediately at that first step on a real dispatch -- confirmed by
+  this workflow having zero total runs, ever, on either
+  `VITechnologies/projectbuddy` or `svelderrainruiz/projectbuddy`
   (`VITechnologies/projectbuddy#62`, open)); the physical host machine
   running the `standards-review-local` self-hosted runner (same host
   already running the `VITechnologies/SandboxSBOMReporting` runner, as a
@@ -103,10 +118,13 @@ stakeholders and concerns, and retained decision rationale.
 - Runtime dependencies: NI LabVIEW (on provisioned VMs, activated only
   via human-driven interactive steps, never automated -- see
   REQ-018/REQ-019 in [[Software-Requirements-Specification]]) + VIPM
-  (LabVIEW-gated: human-activated on Windows; on Ubuntu-LabVIEW, VIPM
-  itself is activated non-interactively via `vipm activate
-  --direct-vipm-io` as a deliberate, narrower automated exception -- see
-  REQ-032 in [[Software-Requirements-Specification]]);
+  (human-activated on Windows; on Ubuntu-LabVIEW, VIPM itself is
+  activated non-interactively via `vipm activate --direct-vipm-io` as a
+  deliberate, narrower automated exception, invoked unconditionally
+  whenever a VIPM env file is supplied -- this is **not actually gated**
+  on LabVIEW's own activation state at runtime, only on an operator
+  convention documented in the phase's usage text -- see REQ-032 in
+  [[Software-Requirements-Specification]]);
   Docker (for the containerized pipelines); `gh` CLI + GitHub Actions
   (throughout); PowerShell 7+ and Python 3.11+ (cross-platform script
   runtime); VirtualBox + VBoxManage (VM lifecycle control); pywinrm (guest
@@ -117,7 +135,11 @@ stakeholders and concerns, and retained decision rationale.
   than trusting `runner-inventory.json`'s own self-logged status --
   deliberately designed this way after a live incident where a
   self-reported "success" masked a runner registered under the wrong name
-  (REQ-020 in [[Software-Requirements-Specification]]).
+  (REQ-020 in [[Software-Requirements-Specification]]). This requires a
+  consuming fork's own real, committed `runner-inventory.json`; in this
+  public engine repo itself, where no real inventory is ever committed by
+  design, the schedule finds nothing to verify and cleanly no-ops rather
+  than failing.
 
 ## Correspondence And Rationale
 
