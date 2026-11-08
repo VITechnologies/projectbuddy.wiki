@@ -1,6 +1,7 @@
 # Architecture Packet
 
 Satisfies the repo-standards-review ARCH gate with
+[[System-Requirements-Specification]] and
 [[Software-Requirements-Specification]]
 (`VITechnologies/projectbuddy#10`): architecture description with all 4
 required views (Context, Container, Component, Deployment), named
@@ -1746,6 +1747,16 @@ separately approved live proofs.
 | TEST-086 | Crash before send and after remote acceptance; reuse an operation ID with changed contents; restore an older local journal; observe a matching tag from an unexcluded actor; read absence while the original request can still commit; expire an authority-side lease. | Different-content ID reuse fails; all unproven outcomes remain `UNKNOWN`. An authority-side duplicate or fence alone does not deduplicate or stop GitHub, and only attributable terminality or a proven remote fence permits reconciliation and a freshly gated next action. |
 | TEST-087 | Start `V1` before `D0` passes; skip `D1`; run `V2` before `V1`; supply a `V1` record from another conveyor or candidate; halt on `FAIL` and on `UNKNOWN`; restart after a failure; rerun a station with a fresh output location and with changed inputs; present a self-asserted lane or LUnit `PASS` without verified evidence. | Only the ordered `D0`, `V1`, `D1`, `V2`, `D2` sequence for one conveyor and candidate can complete. Any halt prevents later stages; a restart uses a new conveyor ID from `D0`; a borrowed record cannot satisfy a station; a second, different record for one station is a fork that fails the conveyor; asserted results without verified evidence are `UNKNOWN`. |
 | TEST-088 | Run `D1` and `D2` with a different harness digest, with networking enabled, with a writable input directory or file, with an unexpected environment variable, or with a hypervisor device, Docker socket, or GitHub credential present, including at a path the harness does not check; corrupt, drop, duplicate, or reorder a predecessor record; present pending cleanup; inject secret canaries. | The launcher refuses an unattested sandbox; the station refuses to judge or reports `UNKNOWN`/`FAIL`, binds the last verified predecessor even when it does not pass, never mutates inputs or resources, and emits only redacted allowed fields. A Docker-to-Docker synthetic run passes only for the exact well-formed chain and is labeled as harness conformance, not qualification. |
+
+### Planned Specification And System Contract Test Cases
+
+These are planned cases, not live qualification results.
+
+| Test | Stimulus | Required observation |
+| --- | --- | --- |
+| TEST-089 | Remove or empty either canonical requirements page, or provide a page without uniquely identified requirement rows. | The scan stops before scoring; a valid SyRS and SRS are staged separately at their governed paths without substituting one for the other. |
+| TEST-090 | Duplicate an ID, omit a system allocation, reference an unknown software requirement, leave a software requirement unallocated, or fail either scoped quality check. | The scan reports the specific invalid condition and stops; only complete allocations and successful system and software quality checks permit scoring. |
+| TEST-091 | Run a valid configured project on native Windows and each supported Docker SBOM path with applicable modes; exercise Grype enabled and, where supported, disabled. | Each successful path produces the documented CycloneDX 1.5 SBOM and per-project run record. An enabled Grype scan produces its documented result; a supported disabled scan is recorded as skipped. Policy differences remain explicit, and no native Linux SBOM path is claimed. |
 
 ## Correspondence And Rationale
 

@@ -1,8 +1,8 @@
 # projectbuddy Wiki
 
 This wiki is the home for `projectbuddy`'s spec-driven design documentation
-(Software Requirements Specification, Requirements Traceability Matrix,
-Architecture Packet), per operator direction. It satisfies
+(System Requirements Specification, Software Requirements Specification,
+Requirements Traceability Matrix, Architecture Packet), per operator direction. It satisfies
 `repo-standards-review`'s REQ and ARCH gates
 ([VITechnologies/projectbuddy#9](https://github.com/VITechnologies/projectbuddy/issues/9),
 [#10](https://github.com/VITechnologies/projectbuddy/issues/10)).
@@ -20,15 +20,17 @@ and the compliance stamp stay there instead of here).
 
 ## Specs
 
+- [[System-Requirements-Specification]]
 - [[Software-Requirements-Specification]]
 - [[Requirements-Traceability-Matrix]]
 - [[Architecture-Packet]]
 
 ## Process
 
-Spec-first going forward: a new `REQ-###` requirement should be added
-*before* the corresponding code change is made in the main repo -- not
-only retroactively documenting what already exists. **In practice, every
+Spec-first going forward: a new `SYS-REQ-###` or `REQ-###` requirement
+should be added *before* the corresponding code change is made in the
+main repo -- not only retroactively documenting what already exists.
+**In practice, every
 wiki commit to date has been pushed directly to `master`** (confirmed via
 `git log --all`: zero branches other than `master` exist in this wiki's
 history) -- the branch-then-push-reviewed model this page originally

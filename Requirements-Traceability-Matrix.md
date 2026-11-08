@@ -1,13 +1,17 @@
 # Requirements Traceability Matrix
 
 Tracks each `REQ-###` requirement in [[Software-Requirements-Specification]]
-to its verification evidence and implementing code. Columns mirror
+to its verification evidence and implementing code, and allocates each
+`SYS-REQ-###` in [[System-Requirements-Specification]] to software
+requirements. Columns mirror
 `repo-standards-review`'s `rtm-template.csv` (`ReqID,Requirement,Source,Priority,TestID,TestArtifact,CodeRef,Status`),
 rendered as a table here for wiki/Obsidian readability.
 `TEST-014` and `TEST-041` through `TEST-069` are planned cases in
 [[Architecture-Packet#planned-windows-bootstrap-test-cases]].
 `TEST-070` through `TEST-088` are planned cases in
 [[Architecture-Packet#planned-cross-platform-qualification-test-cases]].
+`TEST-089` through `TEST-091` are planned cases in
+[[Architecture-Packet#planned-specification-and-system-contract-test-cases]].
 None of these entries is an existing automated-test result.
 
 | ReqID | Requirement (short) | Source | Priority | TestID | TestArtifact | CodeRef | Status |
@@ -97,6 +101,46 @@ None of these entries is an existing automated-test result.
 | REQ-084 | Fail closed on unknown finalization readiness or outcomes | [[Software-Requirements-Specification]] | High | TEST-085 | Planned missing-control, zero-write, and late-effect reconciliation fixtures | Planned managed release readiness verifier | Planned |
 | REQ-085 | Run qualification as an ordered Docker-bracketed conveyor | [[Software-Requirements-Specification]] | High | TEST-087 | Planned station-order, halt, skip, reorder, cross-conveyor, and restart fixtures | Planned release qualification conveyor | Planned |
 | REQ-086 | Use one candidate-built, non-mutating transition harness at every Docker station | [[Software-Requirements-Specification]] | High | TEST-088 | Planned Docker-to-Docker harness conformance with synthetic stage records | Planned transition harness image | Planned |
+| REQ-087 | Require distinct system and software requirements inputs | [[Software-Requirements-Specification]] | High | TEST-089 | Planned missing, empty, malformed, and exact-copy fixtures | Planned standards scan input assembly | Planned |
+| REQ-088 | Validate allocation and quality for both specifications | [[Software-Requirements-Specification]] | High | TEST-090 | Planned duplicate, dangling, unallocated, and scoped-quality fixtures | Planned standards scan validator | Planned |
+| REQ-089 | Provide configured SBOM reporting paths and outputs | [[Software-Requirements-Specification]] | High | TEST-091 | Planned native Windows and Docker positive-path integration cases | Native and container SBOM pipelines | Planned |
+
+## System-To-Software Allocation
+
+Each system row allocates to the software IDs in its `CodeRef` cell.
+The listed tests are representative; each allocated software row above
+retains its complete test and evidence references. A system row remains
+planned until system-level integration evidence is reviewed, regardless
+of an individual software row's status.
+
+| ReqID | Requirement (short) | Source | Priority | TestID | TestArtifact | CodeRef | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SYS-REQ-001 | Reusable consumer configuration and deliberate pins | [[System-Requirements-Specification]] | High | TEST-001, TEST-002, TEST-003 | Planned system review | REQ-001, REQ-002, REQ-003 | Planned |
+| SYS-REQ-002 | Operator onboarding and escalation | [[System-Requirements-Specification]] | High | TEST-004, TEST-005, TEST-006 | Planned system review | REQ-004, REQ-005, REQ-006, REQ-030, REQ-031, REQ-040 | Planned |
+| SYS-REQ-003 | Supported VM hosts and verified media | [[System-Requirements-Specification]] | High | TEST-013, TEST-021 | Planned host/guest integration | REQ-013, REQ-021 | Planned |
+| SYS-REQ-004 | Independently verified Windows management readiness | [[System-Requirements-Specification]] | High | TEST-044, TEST-050, TEST-063 | Planned lifecycle integration | REQ-015, REQ-042, REQ-043, REQ-044, REQ-045, REQ-046, REQ-047, REQ-048, REQ-049, REQ-050, REQ-063 | Planned |
+| SYS-REQ-005 | Preserve unrelated Windows guest settings | [[System-Requirements-Specification]] | High | TEST-051, TEST-052, TEST-053, TEST-054 | Planned configuration comparison | REQ-051, REQ-052, REQ-053, REQ-054 | Planned |
+| SYS-REQ-006 | Identity-bound and safe VM mutation | [[System-Requirements-Specification]] | High | TEST-041, TEST-057, TEST-064 | Planned identity and snapshot checks | REQ-014, REQ-041, REQ-055, REQ-057, REQ-064 | Planned |
+| SYS-REQ-007 | Reboot and rollback continuity | [[System-Requirements-Specification]] | High | TEST-056, TEST-066, TEST-068 | Planned continuity and recovery checks | REQ-056, REQ-066, REQ-067, REQ-068, REQ-069 | Planned |
+| SYS-REQ-008 | Protect credentials and evidence | [[System-Requirements-Specification]] | High | TEST-016, TEST-059, TEST-065 | Planned evidence-lifecycle checks | REQ-016, REQ-017, REQ-059, REQ-062, REQ-065 | Planned |
+| SYS-REQ-009 | Non-destructive encrypted-disk inspection | [[System-Requirements-Specification]] | High | TEST-060 | Planned offline negative test | REQ-060 | Planned |
+| SYS-REQ-010 | Human-controlled LabVIEW activation | [[System-Requirements-Specification]] | High | TEST-018 | Planned activation-boundary review | REQ-018 | Planned |
+| SYS-REQ-011 | Ubuntu VIPM activation path | [[System-Requirements-Specification]] | Medium | TEST-032 | Planned activation-path review | REQ-032 | Planned |
+| SYS-REQ-012 | Independent fleet observations | [[System-Requirements-Specification]] | High | TEST-020 | Planned fleet-state review | REQ-020 | Planned |
+| SYS-REQ-013 | Configured SBOM reporting paths | [[System-Requirements-Specification]] | High | TEST-007, TEST-024, TEST-029, TEST-091 | Planned positive-path integration | REQ-007, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-089 | Planned |
+| SYS-REQ-014 | Toolchain and artifact checks | [[System-Requirements-Specification]] | High | TEST-008, TEST-009 | Planned integration review | REQ-008, REQ-009 | Planned |
+| SYS-REQ-015 | Dual-platform LUnit conditions | [[System-Requirements-Specification]] | High | TEST-033, TEST-034, TEST-035, TEST-036 | Planned release-gate integration | REQ-033, REQ-034, REQ-035, REQ-036 | Planned |
+| SYS-REQ-016 | Read-only diagnostic capture decoding | [[System-Requirements-Specification]] | Medium | TEST-037 | Planned decoder review | REQ-037 | Planned |
+| SYS-REQ-017 | Same-VM runner registration and probe | [[System-Requirements-Specification]] | High | TEST-038, TEST-058, TEST-071, TEST-072, TEST-079 | Planned end-to-end verification | REQ-038, REQ-058, REQ-071, REQ-072, REQ-079 | Planned |
+| SYS-REQ-018 | Candidate-bound qualification evidence | [[System-Requirements-Specification]] | High | TEST-039, TEST-061, TEST-070, TEST-073, TEST-080 | Planned cross-platform verification | REQ-039, REQ-061, REQ-070, REQ-073, REQ-080 | Planned |
+| SYS-REQ-019 | Protected proof and VM-control continuity | [[System-Requirements-Specification]] | High | TEST-076, TEST-077, TEST-078 | Planned adversarial and recovery checks | REQ-076, REQ-077, REQ-078 | Planned |
+| SYS-REQ-020 | Safe qualification cleanup | [[System-Requirements-Specification]] | High | TEST-074 | Planned cleanup verification | REQ-074 | Planned |
+| SYS-REQ-021 | Current proof for managed release effects | [[System-Requirements-Specification]] | High | TEST-075, TEST-081, TEST-084 | Planned managed-gate verification | REQ-075, REQ-081 | Planned |
+| SYS-REQ-022 | Reconcile ambiguous managed effects | [[System-Requirements-Specification]] | High | TEST-082, TEST-085, TEST-086 | Planned reconciliation verification | REQ-082, REQ-084 | Planned |
+| SYS-REQ-023 | Flag post-publication proof revocation | [[System-Requirements-Specification]] | High | TEST-083 | Planned incident verification | REQ-083 | Planned |
+| SYS-REQ-024 | Ordered Docker-bracketed conveyor | [[System-Requirements-Specification]] | High | TEST-087, TEST-088 | Planned conveyor verification | REQ-085, REQ-086 | Planned |
+| SYS-REQ-025 | Governed change and standards version | [[System-Requirements-Specification]] | High | TEST-010, TEST-011, TEST-012 | Planned governance review | REQ-010, REQ-011, REQ-012 | Planned |
+| SYS-REQ-026 | Distinct governed system and software specs | [[System-Requirements-Specification]] | High | TEST-089, TEST-090 | Planned documentation-gate checks | REQ-087, REQ-088 | Planned |
 
 ## Status legend
 
