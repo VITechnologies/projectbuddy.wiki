@@ -1,0 +1,16 @@
+# Obsidian: share only the vault settings that keep links in wiki form
+# (app.json), enable graph and backlink views (core-plugins.json), and
+# hold graph color groups once committed (graph.json; Obsidian also
+# writes zoom state there, so commit only deliberate changes).
+# Everything else under .obsidian/ is per-user state, and community
+# plugins are code; none of it belongs in the wiki.
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/core-plugins.json
+!.obsidian/graph.json
+# Obsidian's local trash would otherwise become duplicate wiki pages.
+.trash/
+# Operating-system metadata.
+.DS_Store
+Thumbs.db
+desktop.ini
