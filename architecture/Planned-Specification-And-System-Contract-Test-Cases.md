@@ -6,4 +6,8 @@ These are planned cases, not live qualification results.
 - [[TEST-089]]
 - [[TEST-090]]
 - [[TEST-091]]
+- [[TEST-092]]
+- [[TEST-093]]
+- [[TEST-094]]
+- [[TEST-095]]
 <!-- /table -->

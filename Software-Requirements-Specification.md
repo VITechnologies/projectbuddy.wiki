@@ -128,6 +128,10 @@
 - [[REQ-087]]
 - [[REQ-088]]
 - [[REQ-089]]
+- [[REQ-090]]
+- [[REQ-091]]
+- [[REQ-092]]
+- [[REQ-093]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -156,6 +160,9 @@ successor decision is required before changing the release policy.
 - **Engine**: this repository (`VITechnologies/projectbuddy`), as distinct from any consumer repository that uses it.
 - **Consumer / consuming repository**: a separate repository (e.g. `VITechnologies/SandboxSBOMReporting`) that pins and invokes this engine's reusable workflows/scripts, supplying its own real, private project configuration.
 - **Fork**: a GitHub fork of this engine used for day-to-day active development (`svelderrainruiz/projectbuddy`), distinct from "consumer" above -- a fork develops the engine itself; a consumer only uses it.
-- **Disclosed narrow-purpose exception**: a script intentionally hardcoding one specific known consumer's identifiers, explicitly documented as such (e.g. `docker/windows-sbom/Build-LvlibpCandidate.ps1`), carved out of `REQ-001`'s general zero-identifiers guarantee rather than treated as a bug.
+- **Disclosed narrow-purpose exception**: a script intentionally hardcoding one specific known consumer's identifiers, explicitly documented as such (e.g. `docker/windows-sbom/Build-LvlibpCandidate.ps1`), carved out of `REQ-001`'s general zero-identifiers guarantee rather than treated as a bug. [[REQ-001]] lists every disclosed exception; anything not on that list is a violation.
 - **Fit Criterion**: the ISO/IEC/IEEE 29148 term for an objective, checkable test of whether a requirement is actually met.
 - **Gate**: a pass/fail checkpoint in the SBOM pipeline (e.g. the Dependency-Track policy gate, the Grype severity gate) -- distinct from a `repo-standards-review` compliance gate (CM/coverage/REQ/ARCH/DOC), which is a different, unrelated use of the same word.
+- **Lane workload**: a consumer-declared command, with its candidate commit, inputs, outputs, working directory, timeout, toolchain contract, and secret names, that the engine runs in a lane without interpreting ([[REQ-090]]).
+- **Toolchain contract**: the consumer-declared list of tools, each with a probe argument vector, an extraction pattern, and an exact expected version, that a lane must match before the workload starts ([[REQ-091]]).
+- **Evidence record**: the one `projectbuddy/lane-evidence@1` record per lane run that binds the candidate, the declaration, the lane, the observed toolchain, and the output digests; it is unsigned and does not by itself authenticate the evidence ([[REQ-092]]).
