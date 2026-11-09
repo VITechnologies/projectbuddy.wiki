@@ -14,7 +14,7 @@ A declaration from a repository the engine has never seen produces a lane record
 
 ## Verification
 
-Planned system-integration verification; `TEST-092`, `TEST-093`, `TEST-094`, `TEST-095`.
+Planned system-integration verification; `TEST-092`, `TEST-093`, `TEST-094`, `TEST-095`, `TEST-103`, `TEST-104`, `TEST-105`.
 
 ## Source
 
@@ -26,15 +26,15 @@ High
 
 ## TestID
 
-[[TEST-092]], [[TEST-093]], [[TEST-094]], [[TEST-095]]
+[[TEST-092]], [[TEST-093]], [[TEST-094]], [[TEST-095]], [[TEST-103]], [[TEST-104]], [[TEST-105]]
 
 ## TestArtifact
 
-Planned lane workload contract cases
+Planned lane workload contract cases and lane lifecycle cases
 
 ## CodeRef
 
-[[REQ-090]], [[REQ-091]], [[REQ-092]], [[REQ-093]]
+[[REQ-090]], [[REQ-091]], [[REQ-092]], [[REQ-093]], [[REQ-101]], [[REQ-102]], [[REQ-103]]
 
 ## Status
 
