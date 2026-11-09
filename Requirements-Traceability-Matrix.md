@@ -7,103 +7,103 @@ requirements. Columns mirror
 `repo-standards-review`'s `rtm-template.csv` (`ReqID,Requirement,Source,Priority,TestID,TestArtifact,CodeRef,Status`),
 rendered as a table here for wiki/Obsidian readability.
 `TEST-014` and `TEST-041` through `TEST-069` are planned cases in
-[[Architecture-Packet#planned-windows-bootstrap-test-cases]].
+[[Planned-Windows-Bootstrap-Test-Cases]].
 `TEST-070` through `TEST-088` are planned cases in
-[[Architecture-Packet#planned-cross-platform-qualification-test-cases]].
+[[Planned-Cross-Platform-Qualification-Test-Cases]].
 `TEST-089` through `TEST-091` are planned cases in
-[[Architecture-Packet#planned-specification-and-system-contract-test-cases]].
+[[Planned-Specification-And-System-Contract-Test-Cases]].
 None of these entries is an existing automated-test result.
 
-| ReqID | Requirement (short) | Source | Priority | TestID | TestArtifact | CodeRef | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| REQ-001 | Zero pre-committed project config (except disclosed narrow-purpose exceptions) | [[Software-Requirements-Specification]] | High | TEST-001 | Manual code review (no automated check yet) | `README.md` Consumption model section | **Verified (manual)** -- see `#68` for the fixed violations and remediation evidence |
-| REQ-002 | VM identity values have no default | [[Software-Requirements-Specification]] | High | TEST-002 | Manual code review (no automated check yet) | `vm/windows-labview/build-virtualbox.ps1`, `build-virtualbox.sh` | Verified (manual) |
-| REQ-003 | Consumers bump pins deliberately, never auto | [[Software-Requirements-Specification]] | High | TEST-003 | Manual code review (no automated check yet) | `README.md` "Upgrade path" bullet | Verified (manual) |
-| REQ-004 | Enable-RepoIssueTracking.ps1 never disables | [[Software-Requirements-Specification]] | Medium | TEST-004 | Live smoke test, `svelderrainruiz/projectbuddy#20` | `Enable-RepoIssueTracking.ps1` module | Verified (live) |
-| REQ-005 | New-HumanEscalation.ps1 idempotent update-in-place | [[Software-Requirements-Specification]] | High | TEST-005 | Live smoke test, `svelderrainruiz/projectbuddy#18` | `New-HumanEscalation.ps1` module | Verified (live) |
-| REQ-006 | add-project.yml rejects invalid config before writing | [[Software-Requirements-Specification]] | High | TEST-006 | Code review of the `Test-Json` validation step | `.github/workflows/add-project.yml` | Verified (manual) |
-| REQ-007 | SBOM pipelines fail closed without DEPENDENCY_TRACK_URL | [[Software-Requirements-Specification]] | Medium | TEST-007 | Documented behavior; no regression test yet | `README.md` "Native SBOM reporting" section | Planned (no automated test) |
-| REQ-008 | Test-ToolchainPresence.ps1 has no side effects | [[Software-Requirements-Specification]] | Medium | TEST-008 | Code review (script's own docstring) + real CI dispatch (`ci-assurance.yml`'s `toolchain-smoke-test` job) | `scripts/Test-ToolchainPresence.ps1`, `.github/workflows/toolchain-smoke-test.yml`, `.github/workflows/ci-assurance.yml` | Verified (live CI dispatch) |
-| REQ-009 | Test-SbomArtifact.ps1 distinct exit codes 1/2/3 | [[Software-Requirements-Specification]] | Medium | TEST-009 | Real Pester fixture tests, one per failure class, run in CI (`ci-assurance.yml`'s `pester-tests` job) | `Test-SbomArtifact.ps1`, `scripts/tests/Test-SbomArtifact.Tests.ps1` | Verified (automated, real fixtures) |
-| REQ-010 | Branch governance follows GitFlow per ADR-0001 | [[Software-Requirements-Specification]] | High | TEST-010 | Live: `v0.3.9`-`v0.3.27` cut via full release/* flow; `v0.3.28` has one disclosed, judged exception (a post-release-branch direct-to-`main` fix, see `docs/cm/cm-plan.md` Status Accounting) | `docs/release/release-procedure.md`, `docs/architecture/adr/ADR-0001-adopt-gitflow-for-release-governance.md` | Verified (live), with 1 disclosed exception |
-| REQ-011 | Compliance claims carry a version stamp | [[Software-Requirements-Specification]] | High | TEST-011 | Reproducible via `standards-compliance-recheck.yml`'s compare step (re-runnable `workflow_dispatch`, not a one-time run) | `docs/architecture/standards-compliance.md` | Verified (live) |
-| REQ-012 | Re-certification check never auto-updates the stamp | [[Software-Requirements-Specification]] | High | TEST-012 | Code review (no write path exists) | `.github/workflows/standards-compliance-recheck.yml` | Verified (manual) |
-| REQ-013 | Base-OS ISO fail-closed on SHA-256 mismatch before attach (auxiliary bootstrap media not covered -- known gap) | [[Software-Requirements-Specification]] | High | TEST-013 | Code review of `vm/windows-labview/build-virtualbox.sh`'s `sha256sum --check` call (the script actually invoked by `provision-windows-labview-vm.yml` -- its sibling `.ps1` has equivalent logic but zero real callers) and `vm/ubuntu-labview/build-virtualbox.sh`'s equivalent `sha256sum --check` call | `vm/windows-labview/build-virtualbox.sh`, `vm/ubuntu-labview/build-virtualbox.sh` | Verified (manual) |
-| REQ-014 | Windows shutdown: WinRM -> ACPI -> hard poweroff only with per-run authorization | [[Software-Requirements-Specification]] | High | TEST-014 | Planned fallback, timeout, and authorization fixtures | `.github/workflows/provision-windows-labview-vm.yml` "Attach Installer Media And Restart" step | Planned; current code automatically forces off after the two waits |
-| REQ-015 | Post-restart WinRM readiness via a real round-trip, not bare TCP | [[Software-Requirements-Specification]] | High | TEST-015 | Code review; documented live `ReadTimeoutError` finding this replaced | `vm/windows-labview/provision-windows-guest.py` `wait-ready` command | Verified (manual) |
-| REQ-016 | Credential temp files created with mode 0600 | [[Software-Requirements-Specification]] | Medium | TEST-016 | Code review of every credential-write site | `.github/workflows/provision-windows-labview-vm.yml` | Verified (manual) |
-| REQ-017 | Credential temp files shredded/removed after use | [[Software-Requirements-Specification]] | Medium | TEST-017 | Code review of every password-file and PAT-file write site's matching cleanup line | `.github/workflows/provision-windows-labview-vm.yml` (`create-vm`, `install-vipm`, `install-labview`, restart, and `register-runner` steps) | Verified (manual) |
-| REQ-018 | LabVIEW activation is exclusively human-driven/interactive, never an automated phase, wherever such a step genuinely exists (merged former REQ-019 into this row, `2026-11-07`; corrected `2026-11-07` with real `workflow_dispatch` proof that no such step exists at all for Ubuntu/Linux) | [[Software-Requirements-Specification]] | High | TEST-018 | Real `workflow_dispatch` of `complete-activation` (`#62`, run `42394542555`) for Ubuntu/Linux; code review of the Windows workflow's header comment + `phase` enum for Windows (not live-dispatch-proven this round) | `.github/workflows/provision-windows-labview-vm.yml`, `vm/ubuntu-labview/complete-activation.sh`, `.github/workflows/provision-ubuntu-vm.yml` | Verified (live, Linux); Verified (manual, Windows) |
-| REQ-020 | vm-fleet-status.yml actively re-derives real VM/runner state | [[Software-Requirements-Specification]] | High | TEST-020 | Code review of the workflow's header comment documenting the live incident this design fixed | `.github/workflows/vm-fleet-status.yml` | Verified (manual) |
-| REQ-021 | Ubuntu-LabVIEW orchestration supports dual Linux/Windows host adapters | [[Software-Requirements-Specification]] | Medium | TEST-021 | Code review of the mutually-exclusive adapter-plan validation steps | `.github/workflows/provision-ubuntu-vm.yml`, `vm/ubuntu-labview/build-virtualbox.sh`/`.ps1` | Verified (manual) |
-| REQ-022 | Full DT mode fails closed before any checkout on an unreachable backend | [[Software-Requirements-Specification]] | High | TEST-022 | Code review of the live OpenAPI preflight request | `Build-Sbom.ps1` `Test-DependencyTrackReadiness` module | Verified (manual) |
-| REQ-023 | Full DT mode cannot disable the security gate | [[Software-Requirements-Specification]] | High | TEST-023 | Code review of the `SecurityGate -eq "0"` rejection | `Build-Sbom.ps1` `Resolve-DependencyTrackPolicy` module | Verified (manual) |
-| REQ-024 | Native policy gate requires metrics bound to the exact BOM upload | [[Software-Requirements-Specification]] | High | TEST-024 | Code review of the `lastOccurrence` vs required-occurrence comparison | `internal/Pipeline.Stages.ps1` `Test-PipelinePolicyGate` module | Verified (manual) |
-| REQ-025 | Run failures are categorized policy/reporting/build from stage state | [[Software-Requirements-Specification]] | High | TEST-025 | Code review; cross-checked against `Test-SbomArtifact.ps1`'s exit codes (REQ-009) | `Build-Sbom.ps1` `Complete-PipelineRunRecord` module | Verified (manual) |
-| REQ-026 | Source-checkout stage rejects a checkoutPath that escapes the project root | [[Software-Requirements-Specification]] | High | TEST-026 | Code review of the rooted/`..`/symlink/pre-existing-destination rejections | `internal/Pipeline.Stages.ps1` `Invoke-PipelineSourceCheckoutStage` module | Verified (manual) |
-| REQ-027 | LVLIBP release dependencies require full immutable-release + attestation verification | [[Software-Requirements-Specification]] | High | TEST-027 | Code review of the full attestation/tag/manifest/asset cross-match chain | `internal/Pipeline.Stages.ps1` `Invoke-LvlibpReleaseDependencyStage` module | Verified (manual) |
-| REQ-028 | Native pipeline never gates on Grype's own findings | [[Software-Requirements-Specification]] | Medium | TEST-028 | Code review of the explicit `not-gated` stage status | `internal/Pipeline.Stages.ps1` `Invoke-PipelineScanStage` module | Verified (manual) |
-| REQ-029 | Both container pipelines gate on Grype severity via GRYPE_FAIL_ON | [[Software-Requirements-Specification]] | Medium | TEST-029 | Code review of both pipelines' own documented env-var gate enforcement | `docker/linux-sbom/linux_sbom_pipeline.py`, `docker/windows-sbom/windows_sbom_pipeline.ps1` modules | Verified (manual) |
-| REQ-030 | add-project.yml upserts exactly one entry per project name, even with pre-existing duplicates | [[Software-Requirements-Specification]] | High | TEST-030 | Code review of the filter-all-matches-then-append upsert logic | `.github/workflows/add-project.yml` upsert step | Verified (manual) |
-| REQ-031 | Issues-enablement side effect never fails registration | [[Software-Requirements-Specification]] | Medium | TEST-031 | Code review of the warning-only, never-exit-1 per-repo fallback | `.github/workflows/add-project.yml` "Enable Issue Tracking on Referenced Repos" step | Verified (manual) |
-| REQ-032 | VIPM activation (Ubuntu-LabVIEW) is a deliberate, narrower automated exception to REQ-018, and is the only activation the `complete-activation` phase performs or needs (corrected `2026-11-07`: real proof found no separate LabVIEW-activated precondition exists to document) | [[Software-Requirements-Specification]] | High | TEST-032 | Real `workflow_dispatch` of `complete-activation` (`#62`, run `42394542555`) producing a genuine receipt with a perpetual, valid VIPM activation and a passing LabVIEW known-answer probe | `vm/ubuntu-labview/activate-vipm.sh`, `vm/ubuntu-labview/capture-activation.sh`, `vm/ubuntu-labview/complete-activation.sh` | Verified (live) |
-| REQ-033 | Release process gated on release-candidate-commit-bound LUnit JUnit reports, both platforms, per ADR-0003 (phased; not yet in effect) | [[Software-Requirements-Specification]] | High | TEST-033 | Not yet implemented | `docs/architecture/adr/ADR-0003-ephemeral-container-lunit-release-gate-revised.md`; implementation tracked in `#87` | Planned |
-| REQ-034 | Windows LUnit execution: pinned-commit suite, GitHub-hosted runner, SHA-256-verified packages, no VIPM, one named/lapsing waiver only (ADR-0003 Phase 1) | [[Software-Requirements-Specification]] | High | TEST-034 | Not yet implemented | Adapts `ni/labview-icon-editor#575` (reference design only, not proof); implementation tracked in `#87` | Planned |
-| REQ-035 | Linux LUnit feasibility spike (ADR-0003 Phase 2) -- investigative; outcome (a) feasible/satisfies REQ-036 pre-condition, (b) documented blocker, not release-gating either way | [[Software-Requirements-Specification]] | High | TEST-035 | Not yet implemented | No upstream reference; net-new spike, tracked in `#87` | Planned |
-| REQ-036 | Linux LUnit execution (post-spike): full self-contained restatement of REQ-034's conditions for Linux, gated on REQ-035 outcome (a) | [[Software-Requirements-Specification]] | High | TEST-036 | Not yet implemented | Gated on REQ-035; tracked in `#87` | Planned |
-| REQ-037 | Dedicated read-only decoding tool for `labview-benchmark-actor` capture output (schema `labview-benchmark-actor/launch-capture@1`), agent/operator diagnostic use only | [[Software-Requirements-Specification]] | Medium | TEST-037 | `scripts/tests/test_decode_lba_capture.py` (23 synthetic-fixture tests, 99% coverage) + real verification run against capture `run-1794072448721` | `scripts/Decode-LbaCapture.py`; `docs/architecture/adr/ADR-0005-agentic-labview-benchmark-actor-capture-decoding.md` | Verified (live) |
-| REQ-038 | Ubuntu `register-runner` phase achieves functional parity with Windows `register-runner`; cross-checks the real GitHub API (status+labels), not just the registration command's own exit code | [[Software-Requirements-Specification]] | High | TEST-038 | Live `workflow_dispatch` proof, upstream run `42403330593`, runner independently confirmed online via `gh api repos/svelderrainruiz/projectbuddy/actions/runners` | `vm/ubuntu-labview/install-actions-runner.sh`, `complete-runner-registration.sh` | Verified (live) |
-| REQ-039 | Release gate: `release.yml` fails closed before tagging unless 6 checks pass for the exact resolved release commit (both LUnit gates re-validated + both VM-creation phases + both register-runner phases) | [[Software-Requirements-Specification]] | High | TEST-039 | Not yet implemented, held pending `#110` | `docs/architecture/adr/ADR-0006-release-gate-vm-creation-and-lunit-enforcement.md`; implementation tracked alongside `#110` | Planned |
-| REQ-040 | Optional companion-label creation/update is idempotent and reports failure | [[Software-Requirements-Specification]] | Medium | TEST-040 | Code review; no automated regression test yet | `Enable-RepoIssueTracking.ps1` module | Verified (manual) |
-| REQ-041 | Bind mutations to verified VM UUID | [[Software-Requirements-Specification]] | High | TEST-041 | Planned identity-mismatch fixtures | `vm/windows-labview/` host adapters and workflow | Planned |
-| REQ-042 | Capture actual NSIS child exit | [[Software-Requirements-Specification]] | High | TEST-042 | Planned launcher exit and interruption fixtures | `vm/windows-labview/vnc-bootstrap.py`, NSIS launcher | Planned |
-| REQ-043 | Independent serial-file status channel | [[Software-Requirements-Specification]] | High | TEST-043 | Planned serial and custody fixtures plus live feasibility | `vm/windows-labview/build-virtualbox.sh`, guest bootstrap | Planned |
-| REQ-044 | Bind evidence to current VM, attempt, and boot | [[Software-Requirements-Specification]] | High | TEST-044 | Planned replay, identity, and boot-ID fixtures | `vm/windows-labview/vnc-bootstrap.py`, planned witness | Planned |
-| REQ-045 | Reject stale or weak readiness signals | [[Software-Requirements-Specification]] | High | TEST-045 | Planned stale-marker, image, TCP, and HTTP fixtures | `vm/windows-labview/vnc-bootstrap.py` | Planned |
-| REQ-046 | Read-only post-OOBE boot witness | [[Software-Requirements-Specification]] | High | TEST-046 | Planned witness, drift, and reboot fixtures | `vm/windows-labview/winrm-setup-installer.nsi`, planned witness | Planned |
-| REQ-047 | Idempotent NSIS re-entry and failure propagation | [[Software-Requirements-Specification]] | High | TEST-047 | Planned repeat-run and step-failure tests | `vm/windows-labview/winrm-setup-installer.nsi` | Planned |
-| REQ-048 | Explicit authorization for drift repair or retry | [[Software-Requirements-Specification]] | High | TEST-048 | Planned interruption and rerun-authorization tests | `vm/windows-labview/vnc-bootstrap.py`, planned witness | Planned |
-| REQ-049 | Enforced NTLM message encryption | [[Software-Requirements-Specification]] | High | TEST-049 | Planned downgrade and protected-request tests | `vm/windows-labview/winrm-setup-installer.nsi`, `provision-windows-guest.py` | Planned |
-| REQ-050 | Authenticated WinRM command and independent readback | [[Software-Requirements-Specification]] | High | TEST-050 | Planned authentication, encryption, and policy-readback tests | `vm/windows-labview/provision-windows-guest.py` | Planned |
-| REQ-051 | Preserve Windows Update-related services | [[Software-Requirements-Specification]] | High | TEST-051 | Planned instrumented service-state tests | `vm/windows-labview/winrm-setup-installer.nsi` | Planned |
-| REQ-052 | Preserve network profiles | [[Software-Requirements-Specification]] | High | TEST-052 | Planned instrumented profile-state tests | `vm/windows-labview/winrm-setup-installer.nsi` | Planned |
-| REQ-053 | Restrict firewall and migrate only recognized legacy rules | [[Software-Requirements-Specification]] | High | TEST-053 | Planned rule-scope, collision, and legacy-fingerprint tests | `vm/windows-labview/winrm-setup-installer.nsi`, WinRM verifier | Planned |
-| REQ-054 | Preserve remote-admin token-filter policy | [[Software-Requirements-Specification]] | High | TEST-054 | Planned registry-preservation and insufficient-privilege tests | `vm/windows-labview/winrm-setup-installer.nsi` | Planned |
-| REQ-055 | Separate shutdown acknowledgement from observed poweroff | [[Software-Requirements-Specification]] | High | TEST-055 | Planned pre-send, disconnect, rejection, and state fixtures | `vm/windows-labview/provision-windows-guest.py`, workflow | Planned |
-| REQ-056 | Revalidate after current guest boot without losing pending proof | [[Software-Requirements-Specification]] | High | TEST-056 | Planned counter, guest-reboot, anti-rollback, crash-recovery, and power-cycle evidence tests | Windows workflow, planned boot witness | Planned |
-| REQ-057 | Block mutation during snapshots or unknown state | [[Software-Requirements-Specification]] | High | TEST-057 | Planned VirtualBox state, competing-session, access-boundary, and progress-recovery fixtures; live semantics require separate proof | Windows workflow and host adapters | Planned |
-| REQ-058 | Independently bind online runner to local registration | [[Software-Requirements-Specification]] | High | TEST-058 | Planned API inventory and local-ID matching tests | `Register-WindowsRunner.ps1`, `provision-windows-guest.py` | Planned |
-| REQ-059 | Protect and redact bootstrap evidence | [[Software-Requirements-Specification]] | High | TEST-059 | Planned permission, redaction, and forbidden-field tests | Windows host evidence and receipt handling | Planned |
-| REQ-060 | Fail safely on encryption-limited offline inspection | [[Software-Requirements-Specification]] | High | TEST-060 | Planned BitLocker-signature and no-mutation fixtures | Planned Windows evidence-inspection path | Planned |
-| REQ-061 | Fresh Linux-hosted guest and runner proof | [[Software-Requirements-Specification]] | High | TEST-061 | Planned authorized fresh-guest live proof | Windows workflow, NSIS bootstrap, runner verification | Planned; no live proof yet |
-| REQ-062 | Versioned redacted outcome for each attempt, including readiness rechecks | [[Software-Requirements-Specification]] | High | TEST-062 | Planned schema, phase-gate, and receipt-failure tests | Planned Windows receipt producer and verifier | Planned |
-| REQ-063 | Verify the actual NSIS executable hash before launch | [[Software-Requirements-Specification]] | High | TEST-063 | Planned payload-hash mismatch and unreadable-file tests | Windows host media preparation and guest launcher | Planned |
-| REQ-064 | Serialize engine mutations per verified VM UUID | [[Software-Requirements-Specification]] | High | TEST-064 | Planned alias, concurrency, lock-failure, and conditional Linux descriptor-lifetime fixtures | Windows host adapters and workflow | Planned |
-| REQ-065 | Keep credentials out of arguments, scripts, status, and logs | [[Software-Requirements-Specification]] | High | TEST-065 | Planned secret-canary, unattended-media custody, and protected-input fixtures | Windows builders, VNC console, and WinRM launchers | Planned |
-| REQ-066 | Preserve reboot continuity across host-storage rollback | [[Software-Requirements-Specification]] | High | TEST-066 | Planned older-journal, rolled-back-authority, identity, epoch, and independent-anchor fixtures | Planned Windows continuity authority and host adapters | Planned |
-| REQ-067 | Bind each continuity transaction ID to one transition | [[Software-Requirements-Specification]] | High | TEST-067 | Planned exact-retry, different-content ID reuse, and non-idempotent-backend fixtures | Planned Windows continuity authority adapter | Planned |
-| REQ-068 | Reconcile ambiguous continuity commits before dependent actions | [[Software-Requirements-Specification]] | High | TEST-068 | Planned lost-response, late-commit, conflict, receipt-history, and obligation-preservation fixtures | Planned Windows continuity authority adapter and receipt handling | Planned |
-| REQ-069 | Retain submitted transaction intent across host rollback | [[Software-Requirements-Specification]] | High | TEST-069 | Planned lost-intent, ambiguous-preparation, authority-enumeration, and in-flight-fence fixtures | Planned Windows continuity authority and host adapters | Planned |
-| REQ-070 | Require three selected host/guest qualification lanes | [[Software-Requirements-Specification]] | High | TEST-070 | Planned lane-matrix and applicability fixtures | Planned release qualification verifier | Planned |
-| REQ-071 | Bind creation, registration, and job to one fresh VM | [[Software-Requirements-Specification]] | High | TEST-071 | Planned wrong-VM, stale-guest, and generation fixtures | Planned cross-phase lineage verifier | Planned |
-| REQ-072 | Verify a known-answer job on the registered runner | [[Software-Requirements-Specification]] | High | TEST-072 | Planned challenge-vector, job-ID, and runner-ID fixtures | Planned qualification job and independent verifier | Planned |
-| REQ-073 | Bind phase evidence to commit and invocation | [[Software-Requirements-Specification]] | High | TEST-073 | Planned commit, phase, run-attempt, and job-provenance fixtures | Planned qualification evidence verifier | Planned |
-| REQ-074 | Require safe cleanup before qualification pass | [[Software-Requirements-Specification]] | High | TEST-074 | Planned cancellation, snapshot, cleanup, and ownership fixtures | Planned qualification cleanup and verifier | Planned |
-| REQ-075 | Block managed release on missing or invalid qualification | [[Software-Requirements-Specification]] | High | TEST-075, TEST-084 | Planned combined-gate, exact-target, and in-flight-ordering fixtures | Planned release precondition verifier | Planned |
-| REQ-076 | Independently protect qualification evidence integrity | [[Software-Requirements-Specification]] | High | TEST-076 | Planned tamper, same-identity, schema, and redaction fixtures | Planned protected evidence authority and verifier | Planned |
-| REQ-077 | Preserve qualification continuity across host rollback | [[Software-Requirements-Specification]] | High | TEST-077 | Planned rollback, revocation, genesis, and pending-operation fixtures | Planned qualification continuity authority | Planned |
-| REQ-078 | Maintain the VM-control boundary throughout qualification | [[Software-Requirements-Specification]] | High | TEST-078 | Planned competing-client, handle, snapshot, and quiescence fixtures | Planned host-specific VM-control boundary | Planned |
-| REQ-079 | Start the same committed Ubuntu public VM for registration | [[Software-Requirements-Specification]] | High | TEST-079 | Planned snapshot, UUID, start, and SSH-binding fixtures | Planned Ubuntu qualification orchestrator | Planned |
-| REQ-080 | Record resolved qualification dependencies | [[Software-Requirements-Specification]] | High | TEST-080 | Planned manifest, installer, package, host-build, and image-provenance fixtures | Planned qualification dependency inventory | Planned |
-| REQ-081 | Revalidate a managed draft before publication | [[Software-Requirements-Specification]] | High | TEST-081, TEST-084 | Planned draft-identity, changed-proof, in-flight-ordering, and promotion fixtures | Planned managed draft-promotion verifier | Planned |
-| REQ-082 | Reconcile ambiguous managed release side effects | [[Software-Requirements-Specification]] | High | TEST-082, TEST-086 | Planned inventory, tag-race, lost-response, attribution, and late-effect fixtures | Planned release-finalization reconciler | Planned |
-| REQ-083 | Flag post-publication revocation and block new releases | [[Software-Requirements-Specification]] | High | TEST-083 | Planned revocation, incident, authority-loss, and operator-response fixtures | Planned release evidence and incident authority | Planned |
-| REQ-084 | Fail closed on unknown finalization readiness or outcomes | [[Software-Requirements-Specification]] | High | TEST-085 | Planned missing-control, zero-write, and late-effect reconciliation fixtures | Planned managed release readiness verifier | Planned |
-| REQ-085 | Run qualification as an ordered Docker-bracketed conveyor | [[Software-Requirements-Specification]] | High | TEST-087 | Planned station-order, halt, skip, reorder, cross-conveyor, and restart fixtures | Planned release qualification conveyor | Planned |
-| REQ-086 | Use one candidate-built, non-mutating transition harness at every Docker station | [[Software-Requirements-Specification]] | High | TEST-088 | Planned Docker-to-Docker harness conformance with synthetic stage records | Planned transition harness image | Planned |
-| REQ-087 | Require distinct system and software requirements inputs | [[Software-Requirements-Specification]] | High | TEST-089 | Planned missing, empty, malformed, and exact-copy fixtures | Planned standards scan input assembly | Planned |
-| REQ-088 | Validate allocation and quality for both specifications | [[Software-Requirements-Specification]] | High | TEST-090 | Planned duplicate, dangling, unallocated, and scoped-quality fixtures | Planned standards scan validator | Planned |
-| REQ-089 | Provide configured SBOM reporting paths and outputs | [[Software-Requirements-Specification]] | High | TEST-091 | Planned native Windows and Docker positive-path integration cases | Native and container SBOM pipelines | Planned |
+<!-- table: | ReqID | Requirement (short) | Source | Priority | TestID | TestArtifact | CodeRef | Status | -->
+- [[REQ-001]]
+- [[REQ-002]]
+- [[REQ-003]]
+- [[REQ-004]]
+- [[REQ-005]]
+- [[REQ-006]]
+- [[REQ-007]]
+- [[REQ-008]]
+- [[REQ-009]]
+- [[REQ-010]]
+- [[REQ-011]]
+- [[REQ-012]]
+- [[REQ-013]]
+- [[REQ-014]]
+- [[REQ-015]]
+- [[REQ-016]]
+- [[REQ-017]]
+- [[REQ-018]]
+- [[REQ-020]]
+- [[REQ-021]]
+- [[REQ-022]]
+- [[REQ-023]]
+- [[REQ-024]]
+- [[REQ-025]]
+- [[REQ-026]]
+- [[REQ-027]]
+- [[REQ-028]]
+- [[REQ-029]]
+- [[REQ-030]]
+- [[REQ-031]]
+- [[REQ-032]]
+- [[REQ-033]]
+- [[REQ-034]]
+- [[REQ-035]]
+- [[REQ-036]]
+- [[REQ-037]]
+- [[REQ-038]]
+- [[REQ-039]]
+- [[REQ-040]]
+- [[REQ-041]]
+- [[REQ-042]]
+- [[REQ-043]]
+- [[REQ-044]]
+- [[REQ-045]]
+- [[REQ-046]]
+- [[REQ-047]]
+- [[REQ-048]]
+- [[REQ-049]]
+- [[REQ-050]]
+- [[REQ-051]]
+- [[REQ-052]]
+- [[REQ-053]]
+- [[REQ-054]]
+- [[REQ-055]]
+- [[REQ-056]]
+- [[REQ-057]]
+- [[REQ-058]]
+- [[REQ-059]]
+- [[REQ-060]]
+- [[REQ-061]]
+- [[REQ-062]]
+- [[REQ-063]]
+- [[REQ-064]]
+- [[REQ-065]]
+- [[REQ-066]]
+- [[REQ-067]]
+- [[REQ-068]]
+- [[REQ-069]]
+- [[REQ-070]]
+- [[REQ-071]]
+- [[REQ-072]]
+- [[REQ-073]]
+- [[REQ-074]]
+- [[REQ-075]]
+- [[REQ-076]]
+- [[REQ-077]]
+- [[REQ-078]]
+- [[REQ-079]]
+- [[REQ-080]]
+- [[REQ-081]]
+- [[REQ-082]]
+- [[REQ-083]]
+- [[REQ-084]]
+- [[REQ-085]]
+- [[REQ-086]]
+- [[REQ-087]]
+- [[REQ-088]]
+- [[REQ-089]]
+<!-- /table -->
 
 ## System-To-Software Allocation
 
@@ -113,34 +113,34 @@ retains its complete test and evidence references. A system row remains
 planned until system-level integration evidence is reviewed, regardless
 of an individual software row's status.
 
-| ReqID | Requirement (short) | Source | Priority | TestID | TestArtifact | CodeRef | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| SYS-REQ-001 | Reusable consumer configuration and deliberate pins | [[System-Requirements-Specification]] | High | TEST-001, TEST-002, TEST-003 | Planned system review | REQ-001, REQ-002, REQ-003 | Planned |
-| SYS-REQ-002 | Operator onboarding and escalation | [[System-Requirements-Specification]] | High | TEST-004, TEST-005, TEST-006 | Planned system review | REQ-004, REQ-005, REQ-006, REQ-030, REQ-031, REQ-040 | Planned |
-| SYS-REQ-003 | Supported VM hosts and verified media | [[System-Requirements-Specification]] | High | TEST-013, TEST-021 | Planned host/guest integration | REQ-013, REQ-021 | Planned |
-| SYS-REQ-004 | Independently verified Windows management readiness | [[System-Requirements-Specification]] | High | TEST-044, TEST-050, TEST-063 | Planned lifecycle integration | REQ-015, REQ-042, REQ-043, REQ-044, REQ-045, REQ-046, REQ-047, REQ-048, REQ-049, REQ-050, REQ-063 | Planned |
-| SYS-REQ-005 | Preserve unrelated Windows guest settings | [[System-Requirements-Specification]] | High | TEST-051, TEST-052, TEST-053, TEST-054 | Planned configuration comparison | REQ-051, REQ-052, REQ-053, REQ-054 | Planned |
-| SYS-REQ-006 | Identity-bound and safe VM mutation | [[System-Requirements-Specification]] | High | TEST-041, TEST-057, TEST-064 | Planned identity and snapshot checks | REQ-014, REQ-041, REQ-055, REQ-057, REQ-064 | Planned |
-| SYS-REQ-007 | Reboot and rollback continuity | [[System-Requirements-Specification]] | High | TEST-056, TEST-066, TEST-068 | Planned continuity and recovery checks | REQ-056, REQ-066, REQ-067, REQ-068, REQ-069 | Planned |
-| SYS-REQ-008 | Protect credentials and evidence | [[System-Requirements-Specification]] | High | TEST-016, TEST-059, TEST-065 | Planned evidence-lifecycle checks | REQ-016, REQ-017, REQ-059, REQ-062, REQ-065 | Planned |
-| SYS-REQ-009 | Non-destructive encrypted-disk inspection | [[System-Requirements-Specification]] | High | TEST-060 | Planned offline negative test | REQ-060 | Planned |
-| SYS-REQ-010 | Human-controlled LabVIEW activation | [[System-Requirements-Specification]] | High | TEST-018 | Planned activation-boundary review | REQ-018 | Planned |
-| SYS-REQ-011 | Ubuntu VIPM activation path | [[System-Requirements-Specification]] | Medium | TEST-032 | Planned activation-path review | REQ-032 | Planned |
-| SYS-REQ-012 | Independent fleet observations | [[System-Requirements-Specification]] | High | TEST-020 | Planned fleet-state review | REQ-020 | Planned |
-| SYS-REQ-013 | Configured SBOM reporting paths | [[System-Requirements-Specification]] | High | TEST-007, TEST-024, TEST-029, TEST-091 | Planned positive-path integration | REQ-007, REQ-022, REQ-023, REQ-024, REQ-025, REQ-026, REQ-027, REQ-028, REQ-029, REQ-089 | Planned |
-| SYS-REQ-014 | Toolchain and artifact checks | [[System-Requirements-Specification]] | High | TEST-008, TEST-009 | Planned integration review | REQ-008, REQ-009 | Planned |
-| SYS-REQ-015 | Dual-platform LUnit conditions | [[System-Requirements-Specification]] | High | TEST-033, TEST-034, TEST-035, TEST-036 | Planned release-gate integration | REQ-033, REQ-034, REQ-035, REQ-036 | Planned |
-| SYS-REQ-016 | Read-only diagnostic capture decoding | [[System-Requirements-Specification]] | Medium | TEST-037 | Planned decoder review | REQ-037 | Planned |
-| SYS-REQ-017 | Same-VM runner registration and probe | [[System-Requirements-Specification]] | High | TEST-038, TEST-058, TEST-071, TEST-072, TEST-079 | Planned end-to-end verification | REQ-038, REQ-058, REQ-071, REQ-072, REQ-079 | Planned |
-| SYS-REQ-018 | Candidate-bound qualification evidence | [[System-Requirements-Specification]] | High | TEST-039, TEST-061, TEST-070, TEST-073, TEST-080 | Planned cross-platform verification | REQ-039, REQ-061, REQ-070, REQ-073, REQ-080 | Planned |
-| SYS-REQ-019 | Protected proof and VM-control continuity | [[System-Requirements-Specification]] | High | TEST-076, TEST-077, TEST-078 | Planned adversarial and recovery checks | REQ-076, REQ-077, REQ-078 | Planned |
-| SYS-REQ-020 | Safe qualification cleanup | [[System-Requirements-Specification]] | High | TEST-074 | Planned cleanup verification | REQ-074 | Planned |
-| SYS-REQ-021 | Current proof for managed release effects | [[System-Requirements-Specification]] | High | TEST-075, TEST-081, TEST-084 | Planned managed-gate verification | REQ-075, REQ-081 | Planned |
-| SYS-REQ-022 | Reconcile ambiguous managed effects | [[System-Requirements-Specification]] | High | TEST-082, TEST-085, TEST-086 | Planned reconciliation verification | REQ-082, REQ-084 | Planned |
-| SYS-REQ-023 | Flag post-publication proof revocation | [[System-Requirements-Specification]] | High | TEST-083 | Planned incident verification | REQ-083 | Planned |
-| SYS-REQ-024 | Ordered Docker-bracketed conveyor | [[System-Requirements-Specification]] | High | TEST-087, TEST-088 | Planned conveyor verification | REQ-085, REQ-086 | Planned |
-| SYS-REQ-025 | Governed change and standards version | [[System-Requirements-Specification]] | High | TEST-010, TEST-011, TEST-012 | Planned governance review | REQ-010, REQ-011, REQ-012 | Planned |
-| SYS-REQ-026 | Distinct governed system and software specs | [[System-Requirements-Specification]] | High | TEST-089, TEST-090 | Planned documentation-gate checks | REQ-087, REQ-088 | Planned |
+<!-- table: | ReqID | Requirement (short) | Source | Priority | TestID | TestArtifact | CodeRef | Status | -->
+- [[SYS-REQ-001]]
+- [[SYS-REQ-002]]
+- [[SYS-REQ-003]]
+- [[SYS-REQ-004]]
+- [[SYS-REQ-005]]
+- [[SYS-REQ-006]]
+- [[SYS-REQ-007]]
+- [[SYS-REQ-008]]
+- [[SYS-REQ-009]]
+- [[SYS-REQ-010]]
+- [[SYS-REQ-011]]
+- [[SYS-REQ-012]]
+- [[SYS-REQ-013]]
+- [[SYS-REQ-014]]
+- [[SYS-REQ-015]]
+- [[SYS-REQ-016]]
+- [[SYS-REQ-017]]
+- [[SYS-REQ-018]]
+- [[SYS-REQ-019]]
+- [[SYS-REQ-020]]
+- [[SYS-REQ-021]]
+- [[SYS-REQ-022]]
+- [[SYS-REQ-023]]
+- [[SYS-REQ-024]]
+- [[SYS-REQ-025]]
+- [[SYS-REQ-026]]
+<!-- /table -->
 
 ## Status legend
 

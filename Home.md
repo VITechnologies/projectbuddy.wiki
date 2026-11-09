@@ -1,5 +1,6 @@
 # projectbuddy Wiki
 
+<!-- page-kind: note -->
 This wiki is the home for `projectbuddy`'s spec-driven design documentation
 (System Requirements Specification, Software Requirements Specification,
 Requirements Traceability Matrix, Architecture Packet), per operator direction. It satisfies
@@ -24,6 +25,38 @@ and the compliance stamp stay there instead of here).
 - [[Software-Requirements-Specification]]
 - [[Requirements-Traceability-Matrix]]
 - [[Architecture-Packet]]
+
+## Structure
+
+Each spec is split into small linked pages, so the Obsidian graph and
+backlinks show real relationships and an agent can load one requirement or
+section at a time:
+
+- `system-requirements/`: one page per `SYS-REQ-###`.
+- `software-requirements/`: one page per `REQ-###`, including a retired
+  page for each retired ID.
+- `tests/`: one page per `TEST-###`. A stub page marks an ID that is
+  registered in the RTM but has no test-case definition yet.
+- `architecture/`: one page per Architecture Packet section; a parent
+  section lists its child sections.
+
+The four spec pages above are hubs. Their requirement and test tables, and
+the Architecture Packet's sections, are invisible-marker indexes of those
+pages. Each ID page holds one `## <Column>` section per table column with
+the cell text on one line; its title line carries the RTM short title. The
+standards scan reassembles the hubs into the original single documents and
+fails closed if any page content would be left out, so keep extra notes off
+ID and section pages.
+
+Link conventions: write unpiped `[[Page-Name]]` links (no `|` alias and no
+`#heading` anchor; link the section page instead), and link every ID
+mention, for example `[[REQ-001]]`. IDs in code formatting stay unlinked.
+Pages are capped at 16 KiB (16,384 bytes); split a growing section into
+child pages.
+
+To add a requirement, create the next unused `REQ-###` page, list it in
+both the Software Requirements Specification and Requirements Traceability
+Matrix table indexes, and add its trace links. Never reuse a retired ID.
 
 ## Process
 
