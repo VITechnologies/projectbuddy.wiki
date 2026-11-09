@@ -116,6 +116,7 @@ reviewed.
 - [[SYS-REQ-025]]
 - [[SYS-REQ-026]]
 - [[SYS-REQ-027]]
+- [[SYS-REQ-028]]
 <!-- /table -->
 
 ## External Interfaces

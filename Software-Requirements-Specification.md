@@ -132,6 +132,13 @@
 - [[REQ-091]]
 - [[REQ-092]]
 - [[REQ-093]]
+- [[REQ-094]]
+- [[REQ-095]]
+- [[REQ-096]]
+- [[REQ-097]]
+- [[REQ-098]]
+- [[REQ-099]]
+- [[REQ-100]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -166,3 +173,7 @@ successor decision is required before changing the release policy.
 - **Lane workload**: a consumer-declared command, with its candidate commit, inputs, outputs, working directory, timeout, toolchain contract, and secret names, that the engine runs in a lane without interpreting ([[REQ-090]]).
 - **Toolchain contract**: the consumer-declared list of tools, each with a probe argument vector, an extraction pattern, and an exact expected version, that a lane must match before the workload starts ([[REQ-091]]).
 - **Evidence record**: the one `projectbuddy/lane-evidence@1` record per lane run that binds the candidate, the declaration, the lane, the observed toolchain, and the output digests; it is unsigned and does not by itself authenticate the evidence ([[REQ-092]]).
+- **Requester**: the non-human identity (an agent session, a bot, or a scheduled workflow) that submits a request for a privileged action; it is never an eligible reviewer ([[REQ-096]]).
+- **Reviewer**: a human GitHub user or team listed as a required reviewer of an approval environment; one reviewer's approval or rejection decides a request ([[SYS-REQ-028]]).
+- **Approval environment**: a GitHub Actions environment, one per action class, whose required reviewers gate each request and whose secrets are the only credentials that can perform it ([[REQ-098]]). The gate is *enforcing* when the requester cannot act directly and *advisory* otherwise ([[REQ-096]]).
+- **Action class**: a named kind of privileged action from a closed list, such as a wiki publish or a release-promotion merge, with its own target pattern, approval environment, and credential ([[REQ-094]]).
