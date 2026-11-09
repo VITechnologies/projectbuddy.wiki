@@ -4,8 +4,12 @@ Tracks each `REQ-###` requirement in [[Software-Requirements-Specification]]
 to its verification evidence and implementing code, and allocates each
 `SYS-REQ-###` in [[System-Requirements-Specification]] to software
 requirements. Columns mirror
-`repo-standards-review`'s `rtm-template.csv` (`ReqID,Requirement,Source,Priority,TestID,TestArtifact,CodeRef,Status`),
-rendered as a table here for wiki/Obsidian readability.
+`repo-standards-review`'s `rtm-template.csv` (`ReqID,Requirement,Source,Priority,TestID,TestArtifact,CodeRef,Status`).
+Each row lives on its own linked ID page. The standards scan rebuilds the
+table from those pages; signed-in GitHub users can see the rebuilt table,
+a generated, non-authoritative view, in each
+[scan run](https://github.com/svelderrainruiz/projectbuddy/actions/workflows/standards-assurance-scan.yml)
+summary.
 `TEST-014` and `TEST-041` through `TEST-069` are planned cases in
 [[Planned-Windows-Bootstrap-Test-Cases]].
 `TEST-070` through `TEST-088` are planned cases in

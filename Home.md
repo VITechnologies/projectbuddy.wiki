@@ -46,7 +46,13 @@ pages. Each ID page holds one `## <Column>` section per table column with
 the cell text on one line; its title line carries the RTM short title. The
 standards scan reassembles the hubs into the original single documents and
 fails closed if any page content would be left out, so keep extra notes off
-ID and section pages.
+ID and section pages. For whole-table review, signed-in GitHub users can
+open any
+[scan run](https://github.com/svelderrainruiz/projectbuddy/actions/workflows/standards-assurance-scan.yml)
+summary to see the rebuilt Requirements Traceability Matrix, with each row
+linked back to its page, and download
+its `assembled-wiki-spec` artifact for all four rebuilt documents. Both are
+generated views; edit these pages, not the views.
 
 Link conventions: write unpiped `[[Page-Name]]` links (no `|` alias and no
 `#heading` anchor; link the section page instead), and link every ID
