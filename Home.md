@@ -52,7 +52,8 @@ Link conventions: write unpiped `[[Page-Name]]` links (no `|` alias and no
 `#heading` anchor; link the section page instead), and link every ID
 mention, for example `[[REQ-001]]`. IDs in code formatting stay unlinked.
 Pages are capped at 16 KiB (16,384 bytes); split a growing section into
-child pages.
+child pages. The standards scan enforces these link rules and the page cap,
+and it fails without staging anything if any page breaks them.
 
 To add a requirement, create the next unused `REQ-###` page, list it in
 both the Software Requirements Specification and Requirements Traceability
