@@ -14,7 +14,7 @@ An approved request performs its action exactly once, with the approved content.
 
 ## Verification
 
-Planned system-integration verification; `TEST-096` to `TEST-102`.
+Planned system-integration verification; `TEST-096` to `TEST-102`. The gate was implemented in `VITechnologies/projectbuddy#180` and passes offline fixture tests; no live proof yet.
 
 ## Source
 
@@ -30,7 +30,7 @@ High
 
 ## TestArtifact
 
-Planned approval-gate contract cases and fork known-answer pilot
+`scripts/tests/test_approval_gate_*.py` offline fixtures; fork known-answer pilot planned
 
 ## CodeRef
 
@@ -38,4 +38,4 @@ Planned approval-gate contract cases and fork known-answer pilot
 
 ## Status
 
-Planned
+Planned; offline fixture tests pass, no live proof yet
