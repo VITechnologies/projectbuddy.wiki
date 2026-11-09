@@ -6,4 +6,4 @@ Declare a toolchain contract requiring `node` `24.19.0` (probe `node --version`,
 
 ## Required observation
 
-The mismatched, missing, unmatched, and non-zero cases each fail before the workload starts, and none is recorded as unknown and passed. On the matching guest, the probe log lists exactly the declared probe argument vectors and no package manager or installer, the probe finishes before the workload starts, and the evidence record lists the declared and observed version of each tool.
+The mismatched, missing, unmatched, and non-zero cases each fail before the workload starts, and none is recorded as unknown and passed. On the matching guest, the probe log lists exactly the declared probe argument vectors, including a package manager's own version probe such as `npm --version`, and no install, update, or download, the probe finishes before the workload starts, and the evidence record lists the declared and observed version of each tool.
