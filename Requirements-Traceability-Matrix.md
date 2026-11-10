@@ -14,7 +14,7 @@ summary.
 [[Planned-Windows-Bootstrap-Test-Cases]].
 `TEST-070` through `TEST-088` are planned cases in
 [[Planned-Cross-Platform-Qualification-Test-Cases]].
-`TEST-089` through `TEST-105`, `TEST-107`, and `TEST-108` are planned cases in
+`TEST-089` through `TEST-105`, and `TEST-107` through `TEST-109`, are planned cases in
 [[Planned-Specification-And-System-Contract-Test-Cases]].
 None of these entries is an existing automated-test result.
 
@@ -123,6 +123,7 @@ None of these entries is an existing automated-test result.
 - [[REQ-103]]
 - [[REQ-105]]
 - [[REQ-106]]
+- [[REQ-107]]
 <!-- /table -->
 
 ## System-To-Software Allocation
