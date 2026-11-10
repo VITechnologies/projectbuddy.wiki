@@ -26,6 +26,13 @@ and the compliance stamp stay there instead of here).
 - [[Requirements-Traceability-Matrix]]
 - [[Architecture-Packet]]
 
+## Capability Status
+
+- [[Peer-Intelligence]]: shipped peer diagnostics and model identity, candidate
+  benchmark behavior, and remaining proof gates.
+- [[REQ-108]]: planned source-derived PPL configuration, mandatory local Ollama
+  review, and explicit separation from native-build proof.
+
 ## Structure
 
 Each spec is split into small linked pages, so the Obsidian graph and
