@@ -14,7 +14,7 @@ Temporary credentials have the required permissions and cleanup; published summa
 
 ## Verification
 
-Planned evidence-lifecycle verification; `TEST-016`, `TEST-017`, `TEST-059`, `TEST-062`, `TEST-065`.
+Planned evidence-lifecycle verification; `TEST-016`, `TEST-017`, `TEST-059`, `TEST-062`, `TEST-065`, `TEST-107`.
 
 ## Source
 
@@ -34,7 +34,7 @@ Planned evidence-lifecycle checks
 
 ## CodeRef
 
-[[REQ-016]], [[REQ-017]], [[REQ-059]], [[REQ-062]], [[REQ-065]]
+[[REQ-016]], [[REQ-017]], [[REQ-059]], [[REQ-062]], [[REQ-065]], [[REQ-105]]
 
 ## Status
 
