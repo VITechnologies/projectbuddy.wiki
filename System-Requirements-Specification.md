@@ -120,6 +120,8 @@ reviewed.
 - [[SYS-REQ-028]]
 - [[SYS-REQ-029]]
 - [[SYS-REQ-030]]
+- [[SYS-REQ-031]]
+- [[SYS-REQ-032]]
 <!-- /table -->
 
 ## External Interfaces

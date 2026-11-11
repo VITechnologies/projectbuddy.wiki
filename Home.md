@@ -36,6 +36,11 @@ and the compliance stamp stay there instead of here).
   links seven implemented contracts and regression evidence through
   [[Software-Requirements-Specification]]. Live desktop/build and stable-release
   qualification are not implied; unsupported checkpoint custody fails closed.
+- [Epic #250](https://github.com/VITechnologies/projectbuddy/issues/250): P0
+  authorization primitives are integrated; P1 Windows 11 synthetic UI, isolated
+  oracle, and exact server-bound UI actions are planned in [[SYS-REQ-031]] /
+  [[SYS-REQ-032]] and [issue #253](https://github.com/VITechnologies/projectbuddy/issues/253).
+  No live qualification thresholds are frozen yet.
 
 ## Structure
 
