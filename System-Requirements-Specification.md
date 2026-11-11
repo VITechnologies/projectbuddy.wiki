@@ -23,7 +23,8 @@ engine is not a consumer-specific deployment.
 
 The system includes ProjectBuddy's scripts, workflows, container definitions,
 qualification and release controls, and the lifecycle of resources created
-by an authorized invocation. Operators, consumer repositories, provisioner
+by an authorized invocation, including the planned local-model assistance
+boundary in [[SYS-REQ-029]]. Operators, consumer repositories, provisioner
 hosts, VirtualBox, guest operating systems, GitHub, LabVIEW, VIPM, Grype,
 Dependency-Track, and other package or source services are external actors or
 dependencies. A provisioned VM is a controlled resource, not proof that its
@@ -117,6 +118,7 @@ reviewed.
 - [[SYS-REQ-026]]
 - [[SYS-REQ-027]]
 - [[SYS-REQ-028]]
+- [[SYS-REQ-029]]
 <!-- /table -->
 
 ## External Interfaces
@@ -128,6 +130,7 @@ reviewed.
 | GitHub | Repository/workflow identity and authorized API requests. | Workflow/job/runner observations and, only through a separately gated managed path, release effects. |
 | LabVIEW, VIPM, Grype, Dependency-Track, source and package services | Configured toolchain, project manifest, source checkout, and service endpoints. | SBOM, scan, reporting, and run records according to the selected supported path. |
 | Standards assurance | Canonical wiki system and software specifications, traceability, architecture, and pinned assurance tool. | Separate governed scan inputs and explicit quality/gate results; no silent substitution of one specification for the other. |
+| Local Ollama daemon | Explicitly approved model identity, minimized evidence, and bounded inference policy. | Advisory structured results with evidence/coverage identity; no remote fallback, source execution, tool authority, or implied native-build proof. |
 
 ## Quality And Life-Cycle Requirements
 

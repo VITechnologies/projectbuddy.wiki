@@ -34,7 +34,7 @@ Planned lane workload contract cases and lane lifecycle cases
 
 ## CodeRef
 
-[[REQ-090]], [[REQ-091]], [[REQ-092]], [[REQ-093]], [[REQ-101]], [[REQ-102]], [[REQ-103]], [[REQ-106]], [[REQ-107]]
+[[REQ-090]], [[REQ-091]], [[REQ-092]], [[REQ-093]], [[REQ-101]], [[REQ-102]], [[REQ-103]], [[REQ-106]], [[REQ-107]], [[REQ-116]], [[REQ-117]]
 
 ## Status
 

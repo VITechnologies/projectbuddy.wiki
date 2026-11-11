@@ -146,12 +146,55 @@
 - [[REQ-106]]
 - [[REQ-107]]
 - [[REQ-108]]
+- [[REQ-109]]
+- [[REQ-110]]
+- [[REQ-111]]
+- [[REQ-112]]
+- [[REQ-113]]
+- [[REQ-114]]
+- [[REQ-115]]
+- [[REQ-116]]
+- [[REQ-117]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
 `REQ-070` through `REQ-086` are additional planned conditions selected for
 the broader lifecycle; they do not amend that accepted ADR. A reviewed
 successor decision is required before changing the release policy.
+
+## Planned Ollama Inference Path
+
+The dedicated [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
+is allocated from [[SYS-REQ-029]]. These are planned hardening contracts,
+not evidence that the existing review adapters satisfy them:
+
+| Requirement | Issue | Planned verification |
+| --- | --- | --- |
+| [[REQ-109]] approved model identity | [#230](https://github.com/VITechnologies/projectbuddy/issues/230) | [[TEST-111]] |
+| [[REQ-110]] decision-preserving aggregation | [#231](https://github.com/VITechnologies/projectbuddy/issues/231) | [[TEST-112]] |
+| [[REQ-111]] context budget and completeness | [#232](https://github.com/VITechnologies/projectbuddy/issues/232) | [[TEST-113]] |
+| [[REQ-112]] frame attribution and sampled coverage | [#233](https://github.com/VITechnologies/projectbuddy/issues/233) | [[TEST-114]] |
+| [[REQ-113]] disclosure and retention | [#234](https://github.com/VITechnologies/projectbuddy/issues/234) | [[TEST-115]] |
+| [[REQ-114]] bounded lifecycle and cancellation | [#235](https://github.com/VITechnologies/projectbuddy/issues/235) | [[TEST-116]] |
+| [[REQ-115]] private identity-bound resumption | [#236](https://github.com/VITechnologies/projectbuddy/issues/236) | [[TEST-117]], [[TEST-118]] |
+
+Existing issue #217 owns model selection/identity generation, issue #219
+owns source-config feature integration, and issues #223/#226 own the initial
+LBA assisted-benchmark feature. This slice does not reassign those issues,
+expand MCP/VM authority, permit remote inference, or claim a native build.
+The planned cross-adapter acceptance case is [[TEST-118]]. Implementations
+record final schema/policy versions and concrete regression names alongside
+their results before changing Planned status; a CodeRef is a change target,
+not proof that the target already enforces the requirement.
+
+## Baseline Authoring Corrections
+
+[[REQ-116]] separates the evidence-record secret obligation from [[REQ-093]],
+and [[REQ-117]] separates unprivileged workload execution from [[REQ-107]].
+These are singular-statement authoring corrections, not Ollama feature scope,
+new execution authority, reduced safeguards, or newly verified behavior.
+Their original [[TEST-095]] and [[TEST-109]] links and [[SYS-REQ-027]] allocation
+are preserved.
 
 ## Assumptions
 

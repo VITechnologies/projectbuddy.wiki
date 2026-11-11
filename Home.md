@@ -32,6 +32,9 @@ and the compliance stamp stay there instead of here).
   benchmark behavior, and remaining proof gates.
 - [[REQ-108]]: planned source-derived PPL configuration, mandatory local Ollama
   review, and explicit separation from native-build proof.
+- [[SYS-REQ-029]]: planned local Ollama trust boundary; [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
+  links seven software contracts and their negative/integration test designs
+  through [[Software-Requirements-Specification]]. No new implementation is implied.
 
 ## Structure
 

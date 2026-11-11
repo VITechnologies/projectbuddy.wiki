@@ -14,7 +14,7 @@ summary.
 [[Planned-Windows-Bootstrap-Test-Cases]].
 `TEST-070` through `TEST-088` are planned cases in
 [[Planned-Cross-Platform-Qualification-Test-Cases]].
-`TEST-089` through `TEST-105`, and `TEST-107` through `TEST-110`, are planned cases in
+`TEST-089` through `TEST-105`, and `TEST-107` through `TEST-118`, are planned cases in
 [[Planned-Specification-And-System-Contract-Test-Cases]].
 None of these entries is an existing automated-test result.
 
@@ -125,6 +125,15 @@ None of these entries is an existing automated-test result.
 - [[REQ-106]]
 - [[REQ-107]]
 - [[REQ-108]]
+- [[REQ-109]]
+- [[REQ-110]]
+- [[REQ-111]]
+- [[REQ-112]]
+- [[REQ-113]]
+- [[REQ-114]]
+- [[REQ-115]]
+- [[REQ-116]]
+- [[REQ-117]]
 <!-- /table -->
 
 ## System-To-Software Allocation
@@ -164,6 +173,7 @@ of an individual software row's status.
 - [[SYS-REQ-026]]
 - [[SYS-REQ-027]]
 - [[SYS-REQ-028]]
+- [[SYS-REQ-029]]
 <!-- /table -->
 
 ## Status legend
