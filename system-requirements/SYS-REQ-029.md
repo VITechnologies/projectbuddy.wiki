@@ -14,7 +14,7 @@ An assessment is eligible for use only after the caller-approved model identity,
 
 ## Verification
 
-Cross-adapter offline boundary coverage associated with [[TEST-118]] is recorded through [[TEST-111]], [[TEST-112]], [[TEST-113]], [[TEST-114]], [[TEST-115]], [[TEST-116]], and [[TEST-117]]. The original integrated epic passed 2,142 Python and 91 source-config .NET tests, with seven applicable checks passing for every PR #237 through #243. Follow-up [[REQ-118]] / [[TEST-119]] and [[REQ-119]] / [[TEST-120]] integrated through PRs #245/#247; current merge `fbd69b0ae6480ae97b725c325b4ad05fe5189ba1` passed 2,166 Python and 108 .NET tests and all seven PR #247 gates. A separately authorized CPU-only public synthetic transport smoke passed identity, budget, completion and postflight checks without private inputs; neither metadata-only live L1 nor L2 yielded a successful assessment. L2 preserved a private inference-deadline refusal with zero retries and unknown server completion, not a final receipt. These are component/contract regression and bounded transport/diagnostic observations, not end-to-end live desktop/capture, hostile-host/model attestation, native LabVIEW build, stable release, or universal tokenizer/resource-control qualification. POSIX checkpoint custody is implemented; unsupported platforms fail closed. Refusal custody is POSIX for the Python coordinator and supported Linux/Windows private paths for source-config; recording a refusal never grants retry or VM authority.
+Cross-adapter offline boundary coverage associated with [[TEST-118]] is recorded through [[TEST-111]], [[TEST-112]], [[TEST-113]], [[TEST-114]], [[TEST-115]], [[TEST-116]], and [[TEST-117]]. The original integrated epic passed 2,142 Python and 91 source-config .NET tests, with seven applicable checks passing for every PR #237 through #243. Follow-up [[REQ-118]] / [[TEST-119]] and [[REQ-119]] / [[TEST-120]] integrated through PRs #245/#247; current merge `fbd69b0ae6480ae97b725c325b4ad05fe5189ba1` passed 2,166 Python and 108 .NET tests and all seven PR #247 gates. A separately authorized CPU-only public synthetic transport smoke passed identity, budget, completion and postflight checks without private inputs; neither metadata-only live L1 nor L2 yielded a successful assessment. L2 preserved a private inference-deadline refusal with zero retries and unknown server completion, not a final receipt. These are component/contract regression and bounded transport/diagnostic observations, not end-to-end live desktop/capture, hostile-host/model attestation, native LabVIEW build, stable release, or universal tokenizer/resource-control qualification. POSIX checkpoint custody is implemented; unsupported platforms fail closed. Refusal custody is POSIX for the Python coordinator and supported Linux/Windows private paths for source-config; recording a refusal never grants retry or VM authority. [[REQ-120]] allocates an offline planner that reuses canonical request budgeting but explicitly cannot estimate latency or query model metadata; it is specified, not yet implemented.
 
 ## Source
 
@@ -26,7 +26,7 @@ High
 
 ## TestID
 
-[[TEST-111]], [[TEST-112]], [[TEST-113]], [[TEST-114]], [[TEST-115]], [[TEST-116]], [[TEST-117]], [[TEST-118]], [[TEST-119]], [[TEST-120]]
+[[TEST-111]], [[TEST-112]], [[TEST-113]], [[TEST-114]], [[TEST-115]], [[TEST-116]], [[TEST-117]], [[TEST-118]], [[TEST-119]], [[TEST-120]], [[TEST-121]]
 
 ## TestArtifact
 
@@ -34,7 +34,7 @@ High
 
 ## CodeRef
 
-[[REQ-109]], [[REQ-110]], [[REQ-111]], [[REQ-112]], [[REQ-113]], [[REQ-114]], [[REQ-115]], [[REQ-118]], [[REQ-119]]
+[[REQ-109]], [[REQ-110]], [[REQ-111]], [[REQ-112]], [[REQ-113]], [[REQ-114]], [[REQ-115]], [[REQ-118]], [[REQ-119]], [[REQ-120]]
 
 ## Status
 

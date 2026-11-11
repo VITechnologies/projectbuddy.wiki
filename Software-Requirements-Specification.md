@@ -157,6 +157,7 @@
 - [[REQ-117]]
 - [[REQ-118]]
 - [[REQ-119]]
+- [[REQ-120]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -217,6 +218,8 @@ or model/native-build acceptance exists. The missing-review administrative merge
 used explicit scoped operator authority, not independent review. Follow-up
 [issue #248](https://github.com/VITechnologies/projectbuddy/issues/248) records
 the proposed offline workload-planning gap without granting another live attempt.
+Its spec-first offline plan contract is [[REQ-120]] / [[TEST-121]]; plan output
+must not be treated as model latency, model compatibility, or inference evidence.
 
 ## Baseline Authoring Corrections
 
