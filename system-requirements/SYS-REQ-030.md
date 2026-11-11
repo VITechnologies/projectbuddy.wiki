@@ -1,0 +1,41 @@
+# SYS-REQ-030: Deterministic authority for live agent runs
+
+## Requirement
+
+The system shall derive live agent and MCP authority only from a deterministic, versioned run policy bound to one run and one newly created disposable VM identity.
+
+## Rationale
+
+Epic [#250](https://github.com/VITechnologies/projectbuddy/issues/250) tests Ollama use while LBA capture remains active and permits automatically admitted MCP tools within a compiled policy. The VM UUID is not known before provisioning, while the existing pinned LBA MCP contract contains no VM-creation tool. A staged authorization boundary is therefore required to prevent the model, tool output, stale plans, or concurrent VM activity from broadening the run.
+
+## Fit Criterion
+
+A trusted, versioned policy produces a one-use provisioning permit for exactly one VM creation request under a host/profile/resource envelope. An exclusive run lock and before/after host inventory establish exactly one newly created UUID matching the provisioner result; no model or LBA MCP call starts until a sealed run grant binds that canonical UUID. The grant binds the policy and contract digests, run nonce, model identity, evidence/privacy/resource/deadline limits, ordered exact MCP tool names and canonical arguments, and exact-UUID teardown. A broker checks every proposed call against the immutable ordered grant and pinned contract. Unknown, changed, repeated, expired, replayed, out-of-order, wrong-UUID, or policy-tampered actions fail before their effect. Model output cannot modify or mint grants. Results from `plan-only` tools remain inert; command text is never executed. A reserved teardown capability applies only to the recorded UUID on success or failure, with no workload retry on that VM. Ambiguous identity or failed teardown stops the run and reports unresolved cleanup without broadening the target. Grants and receipts contain no secret values or raw capture content.
+
+## Verification
+
+[[TEST-122]] and [[TEST-123]] exercise provisioning and broker boundaries with deterministic fake inventory, tool and model outputs; no VM or live inference is needed to verify policy denial, UUID binding, or teardown targeting.
+
+## Source
+
+[[System-Requirements-Specification]]; [epic #250](https://github.com/VITechnologies/projectbuddy/issues/250); [P0 #251](https://github.com/VITechnologies/projectbuddy/issues/251)
+
+## Priority
+
+High
+
+## TestID
+
+[[TEST-122]], [[TEST-123]]
+
+## TestArtifact
+
+Planned deterministic policy compiler, broker, provisioning identity and exact-teardown failure-injection tests in `scripts/tests/test_assisted_benchmark_live_policy.py` and the live-runner tests; no live qualification is claimed.
+
+## CodeRef
+
+[[REQ-121]], [[REQ-122]]; planned change targets: `scripts/assisted_benchmark_live_policy.py` (policy validation, one-use provision permit, UUID binding and sealed run grant); `scripts/assisted_benchmark_contract.py` (pinned tool/effect contract); and the #250 provisioning/run coordinator and fixture tests.
+
+## Status
+
+Planned under epic #250 / P0 issue #251; no live-run authorization compiler is implemented or qualified

@@ -1,0 +1,9 @@
+# TEST-122
+
+## Stimulus
+
+Use a pinned synthetic policy, fake clock, fixture provisioner and before/after VM inventories. Verify the one-use create permit binds exact host/profile/resource arguments; reject changed policy digests, duplicate runs, expired/replayed permits, extra/missing VM inventory entries, mismatched returned UUID, and attempted model policy edits. Inject success, workload failure, cancellation, lost creation response, ambiguous UUID, and teardown failure; assert no model/MCP call precedes UUID sealing, no second VM is created, and cleanup targets remain exact.
+
+## Required observation
+
+Only a policy-valid, unexpired, non-replayed create permit authorizes one provisioning request. The created UUID is independently bound before a sealed run grant can be issued. A successful or failed run tears down only its recorded UUID and never retries the workload on that VM. Ambiguous identity, stale state, or teardown failure halts with explicit unresolved cleanup and no broadened action. Canonical run/policy digests are reproducible and contain no secrets, raw frames, private paths, or model prose. These are deterministic offline failure-injection requirements; they do not prove live latency, model usefulness, or VM-provider behavior.

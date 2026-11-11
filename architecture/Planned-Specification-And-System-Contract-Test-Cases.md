@@ -1,7 +1,6 @@
 # Planned Specification And System Contract Test Cases
 
 These are verification designs, not by themselves live qualification results.
-diagnostic regressions and a refused live attempt, not a passing review.
 Individual test pages and allocated requirements distinguish executed targeted
 regressions from planned cases. [[TEST-120]] records integrated refusal diagnostic
 regressions and a refused live attempt, not a passing review.
@@ -41,4 +40,6 @@ qualification.
 - [[TEST-119]]
 - [[TEST-120]]
 - [[TEST-121]]
+- [[TEST-122]]
+- [[TEST-123]]
 <!-- /table -->

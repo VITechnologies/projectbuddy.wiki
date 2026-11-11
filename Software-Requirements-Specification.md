@@ -158,6 +158,8 @@
 - [[REQ-118]]
 - [[REQ-119]]
 - [[REQ-120]]
+- [[REQ-121]]
+- [[REQ-122]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -224,6 +226,21 @@ Plan-only mode reuses canonical request budgeting but performs no MCP/Ollama
 call and does not estimate latency or query model metadata. The PR used explicit
 operator-authorized administrative missing-review bypass, not independent review.
 No additional live attempt, inference, or native build was performed.
+
+## Live Agent Session Authorization
+
+Approved epic [#250](https://github.com/VITechnologies/projectbuddy/issues/250)
+extends stopped-capture assessment with agent-initiated, periodic, and
+continuous frame/event use while capture remains active. Its P0 policy boundary
+is specified by [[SYS-REQ-030]] / [[REQ-121]] / [[REQ-122]] / [[TEST-122]] /
+[[TEST-123]] and tracked in [issue #251](https://github.com/VITechnologies/projectbuddy/issues/251). A
+one-use provision permit must authorize exactly one VM request; only after the
+provisioner result and independent inventory prove one new UUID may the runner
+seal exact MCP calls and teardown authority to that UUID. Model output cannot
+create or widen grants, and LBA `plan-only` command text remains inert. These
+requirements are planned, not implemented or live-qualified; threshold baseline,
+policy compiler, workload harness and privacy/resource gates precede live runs.
+This epic excludes SBOM and native Windows PPL work.
 
 ## Baseline Authoring Corrections
 
