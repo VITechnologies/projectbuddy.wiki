@@ -14,7 +14,7 @@ A trusted, versioned policy produces a one-use provisioning permit for exactly o
 
 ## Verification
 
-[[TEST-122]] and [[TEST-123]] exercise provisioning and broker boundaries with deterministic fake inventory, tool and model outputs; no VM or live inference is needed to verify policy denial, UUID binding, or teardown targeting.
+[[TEST-122]] / [[TEST-123]] offline implementation checks integrated through PR #252, merge `fd998aab3551f3ed5665bf809ebc3f08f79209de`. Full local suites passed 2,193 Python and 108 .NET tests; all seven applicable PR checks passed. No VM, MCP, Ollama or live-capture run has exercised this policy; SYS-REQ-030 remains system-level planned until the #250 coordinator and live workflow are implemented and qualified.
 
 ## Source
 
@@ -30,7 +30,7 @@ High
 
 ## TestArtifact
 
-Planned deterministic policy compiler, broker, provisioning identity and exact-teardown failure-injection tests in `scripts/tests/test_assisted_benchmark_live_policy.py` and the live-runner tests; no live qualification is claimed.
+Executed offline policy/broker regressions are listed in [[REQ-121]] / [[REQ-122]] under `scripts/tests/test_assisted_benchmark_live_policy.py`; the provisioner/coordinator adapter and live-workflow evidence remain planned.
 
 ## CodeRef
 
@@ -38,4 +38,4 @@ Planned deterministic policy compiler, broker, provisioning identity and exact-t
 
 ## Status
 
-Planned under epic #250 / P0 issue #251; no live-run authorization compiler is implemented or qualified
+Policy/compiler and broker primitives implemented in develop through PR #252; live system integration, capture-time model use and VM lifecycle are not qualified

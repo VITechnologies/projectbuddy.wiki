@@ -236,11 +236,15 @@ is specified by [[SYS-REQ-030]] / [[REQ-121]] / [[REQ-122]] / [[TEST-122]] /
 [[TEST-123]] and tracked in [issue #251](https://github.com/VITechnologies/projectbuddy/issues/251). A
 one-use provision permit must authorize exactly one VM request; only after the
 provisioner result and independent inventory prove one new UUID may the runner
-seal exact MCP calls and teardown authority to that UUID. Model output cannot
-create or widen grants, and LBA `plan-only` command text remains inert. These
-requirements are planned, not implemented or live-qualified; threshold baseline,
-policy compiler, workload harness and privacy/resource gates precede live runs.
-This epic excludes SBOM and native Windows PPL work.
+seal exact MCP calls and teardown authority to that UUID. P0 policy/broker
+primitives [[REQ-121]] / [[REQ-122]] are implemented through PR #252, merge
+`fd998aab3551f3ed5665bf809ebc3f08f79209de`; full suites pass 2,193 Python and
+108 .NET tests and all seven PR checks passed. The offline implementation does
+not invoke a provisioner or run MCP/Ollama. Capture-time coordinator, synthetic
+workload/oracle, performance baseline and thresholds, and live VM workflow
+remain unimplemented and unqualified. Model output cannot create or widen
+grants, and LBA `plan-only` command text remains inert. The epic excludes SBOM
+and native Windows PPL work.
 
 ## Baseline Authoring Corrections
 
