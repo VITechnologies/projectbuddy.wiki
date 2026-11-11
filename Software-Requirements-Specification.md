@@ -163,6 +163,8 @@
 - [[REQ-123]]
 - [[REQ-124]]
 - [[REQ-125]]
+- [[REQ-126]]
+- [[REQ-127]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -249,7 +251,9 @@ remain unimplemented and unqualified. Model output cannot create or widen
 grants, and LBA `plan-only` command text remains inert. The epic excludes SBOM
 and native Windows PPL work.
 
-P1 is tracked in [issue #253](https://github.com/VITechnologies/projectbuddy/issues/253) and specified by [[SYS-REQ-031]] / [[SYS-REQ-032]] / [[REQ-123]] / [[REQ-124]] / [[REQ-125]] / [[TEST-124]] / [[TEST-125]] / [[TEST-126]]. Offline Windows 11 synthetic UI/oracle, server-bound one-of exact action grants, and calibration scoring are integrated through PR #254, merge `61d6e6dd3ff435d6d30c5edc370aea4d61f2236f`; full suites passed 2,231 tests at 97% scripts coverage and all seven PR checks passed. No live VM, Ollama inference, or active-capture run was performed. Host/model calibration data and numeric thresholds remain outstanding, so system qualification is not claimed. SBOM and native Windows PPL remain excluded.
+P1 #253 offline UI/oracle and one-of exact-action route merged in PR #254 (`61d6e6dd`); 2,231 tests, 97% coverage, and all seven checks passed. No live VM/model/capture, host-model calibration, or thresholds are claimed. SBOM and native Windows PPL remain excluded.
+
+P2 [#255](https://github.com/VITechnologies/projectbuddy/issues/255) depends on [Actor #45](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/45) for active-capture reads and specifies bounded three-mode streaming ([[SYS-REQ-033]] / [[REQ-126]] / [[REQ-127]] / [[TEST-127]] / [[TEST-128]]). It remains planned; ProjectBuddy will not crawl Actor storage.
 
 ## Baseline Authoring Corrections
 

@@ -10,6 +10,9 @@ qualification.
 server-bound one-of-action integration through PR #254. [[TEST-126]] records
 offline calibration-scorer tests only; no calibration dataset, frozen
 thresholds, or live qualification result exists for #253.
+[[TEST-127]] and [[TEST-128]] are planned P2 active-capture stream and
+backpressure/cancellation cases dependent on Actor issue #45; they do not imply
+that the Actor producer contract or ProjectBuddy consumer is implemented.
 
 <!-- table: | Test | Stimulus | Required observation | -->
 - [[TEST-089]]
@@ -49,4 +52,6 @@ thresholds, or live qualification result exists for #253.
 - [[TEST-124]]
 - [[TEST-125]]
 - [[TEST-126]]
+- [[TEST-127]]
+- [[TEST-128]]
 <!-- /table -->
