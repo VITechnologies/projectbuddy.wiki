@@ -6,4 +6,4 @@ Use a sealed run grant, pinned synthetic MCP schemas, fake clock, fake model pro
 
 ## Required observation
 
-Only the exact next canonical call in a valid, unexpired, UUID-bound grant reaches the MCP client. All mismatch and model/tool-output expansion attempts are rejected before invocation; returned `plan-only` command text is never executed. A broker error does not weaken policy, leak sensitive text, or suppress the reserved exact-UUID teardown after run termination. These are offline contract tests and do not prove real-time model quality or live provider behavior.
+Only the exact next canonical call in a valid, unexpired, host- and UUID-bound grant reaches the MCP client. All mismatch and model/tool-output expansion attempts are rejected before invocation; returned `plan-only` command text is never executed. A broker error does not weaken policy, leak sensitive text, or suppress the reserved exact-UUID teardown after run termination. These are offline contract tests and do not prove real-time model quality, hardware attestation, or live provider behavior.

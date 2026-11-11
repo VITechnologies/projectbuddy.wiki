@@ -10,7 +10,7 @@ Epic [#250](https://github.com/VITechnologies/projectbuddy/issues/250) tests Oll
 
 ## Fit Criterion
 
-A trusted, versioned policy produces a one-use provisioning permit for exactly one VM creation request under a host/profile/resource envelope. An exclusive run lock and before/after host inventory establish exactly one newly created UUID matching the provisioner result; no model or LBA MCP call starts until a sealed run grant binds that canonical UUID. The grant binds the policy and contract digests, run nonce, model identity, evidence/privacy/resource/deadline limits, ordered exact MCP tool names and canonical arguments, and exact-UUID teardown. A broker checks every proposed call against the immutable ordered grant and pinned contract. Unknown, changed, repeated, expired, replayed, out-of-order, wrong-UUID, or policy-tampered actions fail before their effect. Model output cannot modify or mint grants. Results from `plan-only` tools remain inert; command text is never executed. A reserved teardown capability applies only to the recorded UUID on success or failure, with no workload retry on that VM. Ambiguous identity or failed teardown stops the run and reports unresolved cleanup without broadening the target. Grants and receipts contain no secret values or raw capture content.
+A trusted, versioned policy produces a one-use provisioning permit for exactly one VM creation request under a host/profile/resource envelope and binds that permit to a domain-separated digest of the local OS machine-id. Raw identifier bytes are never retained; the digest is a replay-scope control, not hardware attestation. An exclusive run lock and before/after host inventory establish exactly one newly created UUID matching the provisioner result; no model or LBA MCP call starts until a sealed run grant binds that canonical UUID. The grant binds the policy and contract digests, run nonce, model identity, evidence/privacy/resource/deadline limits, ordered exact MCP tool names and canonical arguments, and exact-UUID teardown. A broker checks every proposed call against the immutable ordered grant and pinned contract. Unknown, changed, repeated, expired, replayed, out-of-order, wrong-UUID, or policy-tampered actions fail before their effect. Model output cannot modify or mint grants. Results from `plan-only` tools remain inert; command text is never executed. A reserved teardown capability applies only to the recorded UUID on success or failure, with no workload retry on that VM. Ambiguous identity or failed teardown stops the run and reports unresolved cleanup without broadening the target. Grants and receipts contain no secret values or raw capture content.
 
 ## Verification
 
@@ -34,7 +34,7 @@ Planned deterministic policy compiler, broker, provisioning identity and exact-t
 
 ## CodeRef
 
-[[REQ-121]], [[REQ-122]]; planned change targets: `scripts/assisted_benchmark_live_policy.py` (policy validation, one-use provision permit, UUID binding and sealed run grant); `scripts/assisted_benchmark_contract.py` (pinned tool/effect contract); and the #250 provisioning/run coordinator and fixture tests.
+[[REQ-121]], [[REQ-122]]; planned change targets: `scripts/assisted_benchmark_live_policy.py` (`host_identity_sha256`, `ProvisioningLock`, `compile_provision_permit`, `bind_created_vm`, and `LiveRunBroker`); `scripts/assisted_benchmark_contract.py` (pinned tool/effect contract); and the #250 provisioning/run coordinator and fixture tests.
 
 ## Status
 
