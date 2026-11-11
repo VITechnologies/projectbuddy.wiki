@@ -14,7 +14,7 @@ A fixed workload version and scenario seed produce the same finite UI-state and 
 
 ## Verification
 
-[[TEST-124]] and [[TEST-126]] are planned fixture and calibration-protocol cases under [issue #253](https://github.com/VITechnologies/projectbuddy/issues/253). No Windows VM, live capture, or model run has been performed for this requirement.
+[[TEST-124]] and [[TEST-126]] offline workload/oracle and calibration-scorer cases are implemented through PR #254, merge `61d6e6dd3ff435d6d30c5edc370aea4d61f2236f`. The full suite passed 2,231 tests at 97% scripts coverage; all seven PR checks passed and independent agent review found no findings. No Windows VM, live capture, or model run has been performed; system-level qualification remains outstanding.
 
 ## Source
 
@@ -30,12 +30,12 @@ High
 
 ## TestArtifact
 
-Planned only: deterministic workload/oracle fixtures and a calibration-data scorer that reports separate per-mode latency, grounding, and task-success statistics with sample counts and uncertainty. No threshold values or qualification evidence exist yet.
+Offline workload/oracle fixtures and a calibration-data scorer are implemented. The scorer reports separate per-mode latency, grounding, task-success statistics, sample counts, and uncertainty. No calibration dataset, threshold values, or live qualification evidence exists yet.
 
 ## CodeRef
 
-Planned under issue #253: Windows 11 synthetic workload, harness-only oracle, capture-time event association, and calibration scorer. Implementation paths are not established yet.
+Offline workload/oracle/calibration components are `scripts/assisted_benchmark_synthetic_ui.py`, `scripts/assisted_benchmark_synthetic_oracle.py`, and `scripts/assisted_benchmark_calibration.py`, integrated through PR #254. Capture-time event association, host/model calibration, and live workflow remain unimplemented.
 
 ## Status
 
-Planned; no workload, oracle, calibration dataset, or live qualification is implemented.
+Offline workload, oracle, and scorer are implemented through PR #254; no calibration dataset or system-level live qualification is claimed.

@@ -6,4 +6,4 @@ Feed a calibration scorer fixed Windows 11 workload seeds and monotonic event/re
 
 ## Required observation
 
-The scorer reports p50/p95 latency and independent grounding/task-success measures separately for each mode, preserves sample counts and uncertainty, and rejects incomplete or mixed calibration records. Calibration data is marked non-qualifying. No numeric threshold is emitted until reviewed calibration data is available; qualification cannot pass without a separately frozen threshold version. This is a planned protocol test, not a live baseline result.
+Offline scorer cases `test_calibration_summarizes_each_mode_separately_and_never_qualifies`, `test_calibration_rejects_mixed_seeds_and_inconsistent_configuration`, `test_calibration_rejects_malformed_records`, and `test_calibration_single_sample_reports_unestimated_uncertainty` passed through PR #254, merge `61d6e6dd3ff435d6d30c5edc370aea4d61f2236f`. The scorer reports per-mode p50/p95, grounding/task-success measures, sample counts, and uncertainty, and rejects malformed/mixed records. No calibration dataset or numeric threshold exists; this is not live baseline or qualification evidence.

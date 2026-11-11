@@ -6,4 +6,4 @@ Give the broker a sealed fixture grant spanning a pinned LBA server and a distin
 
 ## Required observation
 
-Exactly one of the two sealed candidates may reach the pinned synthetic-UI client for the current unexpired run and VM; no other call or second selection is dispatched, and failure does not retry. Every server, contract, tool, argument, order, run, or VM mismatch is denied before dispatch, and no UI MCP result exposes oracle state. These are planned offline tests; the existing P0 broker remains single-contract until this requirement is implemented.
+Offline multi-server cases `test_multiserver_grant_binds_exact_server_identity_through_dispatch`, `test_stdio_ui_action_flows_through_server_set_broker_router_and_oracle`, choice-group validation/tamper cases, dispatch-expiry rejection, and client-failure no-retry passed through PR #254, merge `61d6e6dd3ff435d6d30c5edc370aea4d61f2236f`. Exactly one sealed candidate reaches the pinned synthetic-UI client; no second selection or failure retry is dispatched. Full suites passed 2,231 tests at 97% scripts coverage and all seven PR checks passed. No live VM or capture run was performed.

@@ -14,7 +14,7 @@ The deterministic grant binds each action to the synthetic-UI server identity an
 
 ## Verification
 
-[[TEST-125]] specifies planned fake-server identity substitution, same-name tool collisions, contract drift, argument alteration, and wrong-run/VM rejection under [issue #253](https://github.com/VITechnologies/projectbuddy/issues/253). It has not been implemented or exercised live.
+[[TEST-125]] server-identity, exact-choice, no-retry, contract-drift, and wrong-run/VM fixture cases are implemented through PR #254, merge `61d6e6dd3ff435d6d30c5edc370aea4d61f2236f`. The full suite passed 2,231 tests at 97% scripts coverage and all seven PR checks passed. No live UI server, LBA capture, or VM run was performed.
 
 ## Source
 
@@ -30,12 +30,12 @@ High
 
 ## TestArtifact
 
-Planned fake MCP clients record dispatches and assert that every mismatched server identity, contract digest, tool, argument, sequence, run, or VM is denied without client invocation.
+Offline fake clients and stdio MCP fixtures verify exact server-bound candidate routing, expiry, altered decision refusal, one-shot choice consumption on success/failure, and wrong identity/argument denial before dispatch.
 
 ## CodeRef
 
-P0 single-contract primitives are in `scripts/assisted_benchmark_live_policy.py` and `scripts/assisted_benchmark_contract.py`; multi-server identity binding and dispatch checks are planned under issue #253 and are not implemented.
+Offline multi-server identity binding is implemented in `scripts/assisted_benchmark_contract.py`, `scripts/assisted_benchmark_live_policy.py`, and `scripts/assisted_benchmark_mcp_router.py` through PR #254. A live coordinator and capture-time system integration remain unimplemented.
 
 ## Status
 
-Planned; current P0 validates one pinned contract and does not implement the synthetic-UI MCP server.
+Offline server-set contract and router are implemented in develop through PR #254; system-level live integration remains unqualified.

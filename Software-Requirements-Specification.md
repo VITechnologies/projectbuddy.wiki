@@ -249,7 +249,7 @@ remain unimplemented and unqualified. Model output cannot create or widen
 grants, and LBA `plan-only` command text remains inert. The epic excludes SBOM
 and native Windows PPL work.
 
-P1 is tracked in [issue #253](https://github.com/VITechnologies/projectbuddy/issues/253) and specified by [[SYS-REQ-031]] / [[SYS-REQ-032]] / [[REQ-123]] / [[REQ-124]] / [[REQ-125]] / [[TEST-124]] / [[TEST-125]] / [[TEST-126]]. The Windows 11 workload uses a distinct test-only UI MCP server; the policy seals exactly two task-bound candidates (`approve` or `hold`) and the broker admits one selection only, without retry. A harness-only oracle scores grounding and task success separately. Mode thresholds remain unset pending reviewed calibration data. This work is planned; no live run is authorized before offline gates pass.
+P1 is tracked in [issue #253](https://github.com/VITechnologies/projectbuddy/issues/253) and specified by [[SYS-REQ-031]] / [[SYS-REQ-032]] / [[REQ-123]] / [[REQ-124]] / [[REQ-125]] / [[TEST-124]] / [[TEST-125]] / [[TEST-126]]. Offline Windows 11 synthetic UI/oracle, server-bound one-of exact action grants, and calibration scoring are integrated through PR #254, merge `61d6e6dd3ff435d6d30c5edc370aea4d61f2236f`; full suites passed 2,231 tests at 97% scripts coverage and all seven PR checks passed. No live VM, Ollama inference, or active-capture run was performed. Host/model calibration data and numeric thresholds remain outstanding, so system qualification is not claimed. SBOM and native Windows PPL remain excluded.
 
 ## Baseline Authoring Corrections
 

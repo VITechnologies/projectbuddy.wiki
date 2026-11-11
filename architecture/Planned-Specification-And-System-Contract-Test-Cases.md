@@ -6,9 +6,10 @@ regressions from planned cases. [[TEST-120]] records integrated refusal diagnost
 regressions and a refused live attempt, not a passing review.
 [[TEST-121]] records integrated offline planning tests, not latency or model
 qualification.
-[[TEST-124]] through [[TEST-126]] specify the planned Windows 11 synthetic UI,
-multi-server exact-action authorization, and calibration protocol for #253;
-they do not record implementation or live qualification results.
+[[TEST-124]] and [[TEST-125]] record offline Windows 11 UI/oracle and exact
+server-bound one-of-action integration through PR #254. [[TEST-126]] records
+offline calibration-scorer tests only; no calibration dataset, frozen
+thresholds, or live qualification result exists for #253.
 
 <!-- table: | Test | Stimulus | Required observation | -->
 - [[TEST-089]]
