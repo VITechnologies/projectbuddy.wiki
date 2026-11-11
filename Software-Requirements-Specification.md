@@ -207,10 +207,16 @@ read-only context/evidence validation but was refused at its client deadline;
 no successful assessment, benchmark, retry, or native-build result is claimed.
 
 The diagnostic follow-up [issue #246](https://github.com/VITechnologies/projectbuddy/issues/246)
-is specified before implementation by [[REQ-119]] / [[TEST-120]]. Requested
-private refusal observations remain distinct from success and do not authorize
-new inference, retries, or relaxed deadlines. Its status is Planned pending
-independent implementation and verification evidence.
+was specified before implementation by [[REQ-119]] / [[TEST-120]] and integrated
+through PR #247. Current full suites pass 2,166 Python and 108 .NET tests;
+all seven applicable upstream gates passed. Requested private refusal observations
+remain distinct from success and do not authorize inference, retries or relaxed
+deadlines. The one separately authorized metadata-only L2 refused at inference,
+preserving exit 2, zero retries and unknown server completion; no final receipt
+or model/native-build acceptance exists. The missing-review administrative merge
+used explicit scoped operator authority, not independent review. Follow-up
+[issue #248](https://github.com/VITechnologies/projectbuddy/issues/248) records
+the proposed offline workload-planning gap without granting another live attempt.
 
 ## Baseline Authoring Corrections
 
