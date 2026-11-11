@@ -134,6 +134,7 @@ None of these entries is an existing automated-test result.
 - [[REQ-115]]
 - [[REQ-116]]
 - [[REQ-117]]
+- [[REQ-118]]
 <!-- /table -->
 
 ## System-To-Software Allocation

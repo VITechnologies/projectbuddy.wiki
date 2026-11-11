@@ -155,6 +155,7 @@
 - [[REQ-115]]
 - [[REQ-116]]
 - [[REQ-117]]
+- [[REQ-118]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -194,6 +195,12 @@ caller-reviewed template/media limits; samples do not establish continuous
 coverage, hashes do not authenticate a malicious same-user writer, and client
 timeouts do not prove server completion. Native builds, real desktop/private
 evidence, infrastructure changes and stable releases retain separate gates.
+
+The follow-up [issue #244](https://github.com/VITechnologies/projectbuddy/issues/244)
+is specified before implementation by [[REQ-118]] / [[TEST-119]]. It adds explicit
+CPU-only execution policy rather than claiming that the earlier transport smoke
+proved the canonical coordinator requested those controls. Status remains
+Planned until its own integration evidence is recorded.
 
 ## Baseline Authoring Corrections
 
