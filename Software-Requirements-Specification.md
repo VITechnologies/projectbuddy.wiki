@@ -216,10 +216,14 @@ deadlines. The one separately authorized metadata-only L2 refused at inference,
 preserving exit 2, zero retries and unknown server completion; no final receipt
 or model/native-build acceptance exists. The missing-review administrative merge
 used explicit scoped operator authority, not independent review. Follow-up
-[issue #248](https://github.com/VITechnologies/projectbuddy/issues/248) records
-the proposed offline workload-planning gap without granting another live attempt.
-Its spec-first offline plan contract is [[REQ-120]] / [[TEST-121]]; plan output
-must not be treated as model latency, model compatibility, or inference evidence.
+[issue #248](https://github.com/VITechnologies/projectbuddy/issues/248) was
+specified before implementation as [[REQ-120]] / [[TEST-121]] and integrated
+through PR #249, merge `69db2c8616f976cdab207a78c715430204697dcb`. The current
+full suites pass 2,171 Python and 108 .NET tests; all seven PR checks passed.
+Plan-only mode reuses canonical request budgeting but performs no MCP/Ollama
+call and does not estimate latency or query model metadata. The PR used explicit
+operator-authorized administrative missing-review bypass, not independent review.
+No additional live attempt, inference, or native build was performed.
 
 ## Baseline Authoring Corrections
 
