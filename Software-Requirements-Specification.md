@@ -165,10 +165,11 @@ successor decision is required before changing the release policy.
 ## Planned Ollama Inference Path
 
 The dedicated [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
-is allocated from [[SYS-REQ-029]]. These are planned hardening contracts,
-not evidence that the existing review adapters satisfy them:
+is allocated from [[SYS-REQ-029]]. [[REQ-109]] is implemented in develop with
+identity regression and Ubuntu/Windows CI evidence from merged PR #237;
+the other hardening contracts remain Planned, not implemented guarantees:
 
-| Requirement | Issue | Planned verification |
+| Requirement | Issue | Verification reference |
 | --- | --- | --- |
 | [[REQ-109]] approved model identity | [#230](https://github.com/VITechnologies/projectbuddy/issues/230) | [[TEST-111]] |
 | [[REQ-110]] decision-preserving aggregation | [#231](https://github.com/VITechnologies/projectbuddy/issues/231) | [[TEST-112]] |
@@ -184,8 +185,10 @@ LBA assisted-benchmark feature. This slice does not reassign those issues,
 expand MCP/VM authority, permit remote inference, or claim a native build.
 The planned cross-adapter acceptance case is [[TEST-118]]. Implementations
 record final schema/policy versions and concrete regression names alongside
-their results before changing Planned status; a CodeRef is a change target,
-not proof that the target already enforces the requirement.
+their results before changing Planned status. For remaining Planned entries,
+a CodeRef is a change target, not proof that the target already enforces the
+requirement. [[REQ-109]] records its implemented symbols and executed evidence
+without upgrading the entire system contract or claiming a stable release.
 
 ## Baseline Authoring Corrections
 
