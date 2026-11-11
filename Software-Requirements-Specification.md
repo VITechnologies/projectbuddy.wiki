@@ -197,10 +197,13 @@ timeouts do not prove server completion. Native builds, real desktop/private
 evidence, infrastructure changes and stable releases retain separate gates.
 
 The follow-up [issue #244](https://github.com/VITechnologies/projectbuddy/issues/244)
-is specified before implementation by [[REQ-118]] / [[TEST-119]]. It adds explicit
-CPU-only execution policy rather than claiming that the earlier transport smoke
-proved the canonical coordinator requested those controls. Status remains
-Planned until its own integration evidence is recorded.
+was specified before implementation by [[REQ-118]] / [[TEST-119]] and integrated
+through PR #245. Its canonical CPU-only/thread policy is verified by actual wire
+and request-hash tests in both adapters; current full suites pass 2,153 Python
+and 100 .NET tests. The earlier synthetic transport smoke is not substituted
+for this proof. A separately authorized metadata-only live invocation completed
+read-only context/evidence validation but was refused at its client deadline;
+no successful assessment, benchmark, retry, or native-build result is claimed.
 
 ## Baseline Authoring Corrections
 
