@@ -165,8 +165,9 @@ successor decision is required before changing the release policy.
 ## Planned Ollama Inference Path
 
 The dedicated [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
-is allocated from [[SYS-REQ-029]]. [[REQ-109]] and [[REQ-110]] are implemented
-in develop with regression and CI evidence from merged PRs #237 and #238;
+is allocated from [[SYS-REQ-029]]. [[REQ-109]], [[REQ-110]], [[REQ-111]], and
+[[REQ-113]] are implemented in develop with regression and CI evidence from
+merged PRs #237, #238, #239, and #240;
 the other hardening contracts remain Planned, not implemented guarantees:
 
 | Requirement | Issue | Verification reference |
