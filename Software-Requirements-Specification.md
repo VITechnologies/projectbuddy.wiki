@@ -156,6 +156,7 @@
 - [[REQ-116]]
 - [[REQ-117]]
 - [[REQ-118]]
+- [[REQ-119]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -204,6 +205,12 @@ and 100 .NET tests. The earlier synthetic transport smoke is not substituted
 for this proof. A separately authorized metadata-only live invocation completed
 read-only context/evidence validation but was refused at its client deadline;
 no successful assessment, benchmark, retry, or native-build result is claimed.
+
+The diagnostic follow-up [issue #246](https://github.com/VITechnologies/projectbuddy/issues/246)
+is specified before implementation by [[REQ-119]] / [[TEST-120]]. Requested
+private refusal observations remain distinct from success and do not authorize
+new inference, retries, or relaxed deadlines. Its status is Planned pending
+independent implementation and verification evidence.
 
 ## Baseline Authoring Corrections
 
