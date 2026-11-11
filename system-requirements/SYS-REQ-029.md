@@ -10,11 +10,11 @@ An installed model, a schema-valid answer, or a completed inference request is n
 
 ## Fit Criterion
 
-An assessment is eligible for use only after the caller-approved model identity, input authorization, evidence coverage, output validity, and applicable execution limits have been checked. Failed, cancelled, incomplete, ungrounded, and identity-mismatched results are distinguishable from accepted assessments. No result grants tool authority, changes an approval, overrides a deterministic failure, or establishes native-build proof. Advisory does not mean optional: a feature requiring model review, including [[REQ-108]], cannot claim validity when review is absent or invalid. A bounded sample supports conclusions only about that sample. Private evidence and retained results follow the approved disclosure and retention policy; a shared daemon and model store remain intact on failure. Software allocation covers identity, aggregation, budgets, frame attribution, privacy, lifecycle, and resumption without claiming their implementation.
+An assessment is eligible for use only after the caller-approved model identity, input authorization, evidence coverage, output validity, and applicable execution limits have been checked. Failed, cancelled, incomplete, ungrounded, and identity-mismatched results are distinguishable from accepted assessments. No result grants tool authority, changes an approval, overrides a deterministic failure, or establishes native-build proof. Advisory does not mean optional: a feature requiring model review, including [[REQ-108]], cannot claim validity when review is absent or invalid. A bounded sample supports conclusions only about that sample. Private evidence and retained results follow the approved disclosure and retention policy; a shared daemon and model store remain intact on failure. Software allocation covers identity, aggregation, budgets, frame attribution, privacy, lifecycle, and resumption; each allocation records its actual implementation, test basis, supported platform and remaining live-proof limits.
 
 ## Verification
 
-Planned cross-adapter integration verification in [[TEST-118]], supported by [[TEST-111]], [[TEST-112]], [[TEST-113]], [[TEST-114]], [[TEST-115]], [[TEST-116]], and [[TEST-117]]. No new execution or end-to-end conformance evidence is claimed by this requirement.
+Cross-adapter offline boundary coverage associated with [[TEST-118]] is recorded through [[TEST-111]], [[TEST-112]], [[TEST-113]], [[TEST-114]], [[TEST-115]], [[TEST-116]], and [[TEST-117]]. The integrated engine at `c34d555e41f0a15bcd36b5c948c564bff9b01874` passed 2,142 Python and 91 source-config .NET tests, and every implementation PR #237 through #243 passed its seven applicable upstream checks. A separately authorized CPU-only public synthetic model transport smoke passed exact model identity, budget, completion and postflight checks without private inputs. These are component/contract regression and bounded transport observations, not end-to-end live desktop/capture, hostile-host/model attestation, native LabVIEW build, stable release, or universal tokenizer/resource-control qualification. POSIX checkpoint custody is implemented; unsupported platforms fail closed.
 
 ## Source
 
@@ -30,7 +30,7 @@ High
 
 ## TestArtifact
 
-Planned HTTP-boundary and orchestration regression cases in the existing source-config and assisted-benchmark test suites; each allocated software requirement identifies its target artifacts.
+`tools/source-config/ProjectBuddy.SourceConfig.Tests/GenerationTests.cs` and `ConfigurationTests.cs`; `scripts/tests/test_assisted_benchmark_contract.py`, `test_assisted_benchmark_capture.py`, `test_assisted_benchmark_review.py`, and `test_assisted_benchmark_run.py`; `.github/workflows/ci-assurance.yml` and the documentation-link gate. Each allocated software requirement identifies concrete methods and reproduction commands. [Epic #229](https://github.com/VITechnologies/projectbuddy/issues/229) holds the batch authority, integration links and bounded-smoke evidence; no historical run ID alone is treated as permanent proof.
 
 ## CodeRef
 
@@ -38,4 +38,4 @@ Planned HTTP-boundary and orchestration regression cases in the existing source-
 
 ## Status
 
-Planned; software allocation and test design, not an implemented or qualified system guarantee
+Implemented components and offline cross-adapter contract coverage verified; bounded public transport smoke passed, broader live/system/release qualification not claimed

@@ -30,11 +30,12 @@ and the compliance stamp stay there instead of here).
 
 - [[Peer-Intelligence]]: shipped peer diagnostics and model identity, candidate
   benchmark behavior, and remaining proof gates.
-- [[REQ-108]]: planned source-derived PPL configuration, mandatory local Ollama
+- [[REQ-108]]: candidate source-derived PPL configuration, mandatory bounded local
   review, and explicit separation from native-build proof.
-- [[SYS-REQ-029]]: planned local Ollama trust boundary; [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
-  links seven software contracts and their negative/integration test designs
-  through [[Software-Requirements-Specification]]. No new implementation is implied.
+- [[SYS-REQ-029]]: integrated local Ollama trust boundary; [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
+  links seven implemented contracts and regression evidence through
+  [[Software-Requirements-Specification]]. Live desktop/build and stable-release
+  qualification are not implied; unsupported checkpoint custody fails closed.
 
 ## Structure
 

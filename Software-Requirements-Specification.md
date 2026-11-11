@@ -162,13 +162,13 @@
 the broader lifecycle; they do not amend that accepted ADR. A reviewed
 successor decision is required before changing the release policy.
 
-## Planned Ollama Inference Path
+## Ollama Inference Path
 
 The dedicated [epic #229](https://github.com/VITechnologies/projectbuddy/issues/229)
-is allocated from [[SYS-REQ-029]]. [[REQ-109]], [[REQ-110]], [[REQ-111]], and
-[[REQ-113]] are implemented in develop with regression and CI evidence from
-merged PRs #237, #238, #239, and #240;
-the other hardening contracts remain Planned, not implemented guarantees:
+is allocated from [[SYS-REQ-029]]. All seven contracts below are implemented
+in develop through merged PRs #237 through #243, with exact methods, regression
+artifacts, platform limits, and CI evidence on their requirement pages. This
+is not a stable-release or end-to-end live-build qualification:
 
 | Requirement | Issue | Verification reference |
 | --- | --- | --- |
@@ -184,12 +184,16 @@ Existing issue #217 owns model selection/identity generation, issue #219
 owns source-config feature integration, and issues #223/#226 own the initial
 LBA assisted-benchmark feature. This slice does not reassign those issues,
 expand MCP/VM authority, permit remote inference, or claim a native build.
-The planned cross-adapter acceptance case is [[TEST-118]]. Implementations
-record final schema/policy versions and concrete regression names alongside
-their results before changing Planned status. For remaining Planned entries,
-a CodeRef is a change target, not proof that the target already enforces the
-requirement. [[REQ-109]] and [[REQ-110]] record implemented symbols and executed evidence
-without upgrading the entire system contract or claiming a stable release.
+The cross-adapter acceptance design is [[TEST-118]]; executed offline boundary
+cases and their limits are recorded in [[SYS-REQ-029]]. The final integrated
+Python suite passes 2,142 tests, and the source-config suite passes 91 .NET
+tests. A bounded CPU-only public synthetic transport smoke passed without
+private evidence. Checkpoint custody is POSIX-only with fail-closed behavior
+elsewhere. Supported accounting trusts declared compatible daemon metadata and
+caller-reviewed template/media limits; samples do not establish continuous
+coverage, hashes do not authenticate a malicious same-user writer, and client
+timeouts do not prove server completion. Native builds, real desktop/private
+evidence, infrastructure changes and stable releases retain separate gates.
 
 ## Baseline Authoring Corrections
 
