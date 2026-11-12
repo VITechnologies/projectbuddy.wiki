@@ -14,7 +14,7 @@ ProjectBuddy pins and validates the Actor server identity, contract revision/dig
 
 ## Verification
 
-[[TEST-127]] / [[TEST-128]] specify planned fixture and failure-injection coverage under [issue #255](https://github.com/VITechnologies/projectbuddy/issues/255). The Actor dependency is [issue #45](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/45). No active-capture bridge or live qualification is implemented.
+[[TEST-127]] / [[TEST-128]] cover the offline Actor-resource and bounded-scheduler candidate; [[TEST-129]] / [[TEST-130]] / [[TEST-131]] specify the still-planned native Windows packaging, relay, and live-trial gates under [issue #255](https://github.com/VITechnologies/projectbuddy/issues/255). The candidate consumer/scheduler is integrated in develop through PRs #256 and #258, but no native Windows live capture, inference, action, or calibration result is qualified; Vagrant inspection remains tracked by [issue #257](https://github.com/VITechnologies/projectbuddy/issues/257).
 
 ## Source
 
@@ -26,16 +26,16 @@ High
 
 ## TestID
 
-[[TEST-127]], [[TEST-128]]
+[[TEST-127]], [[TEST-128]], [[TEST-129]], [[TEST-130]], [[TEST-131]]
 
 ## TestArtifact
 
-Planned fake Actor streams and fake local Ollama responses verify ordered evidence, lifecycle preservation, bounded buffering, cancellation, partial output, and incomplete/failure receipts. No live capture dataset or threshold is claimed.
+Offline Actor-stream and local-Ollama fixtures verify ordered evidence, lifecycle preservation, bounded buffering, cancellation, partial output, and incomplete/failure receipts. Native packaging, relay, and end-to-end Windows cases remain planned in [[TEST-129]], [[TEST-130]], and [[TEST-131]]. No live capture dataset, calibration result, or numeric threshold is claimed.
 
 ## CodeRef
 
-Planned ProjectBuddy-side active-capture consumer/orchestrator under #255, pinned to the Actor #45 contract. Actor producer code is out of scope for this requirement.
+ProjectBuddy's active-capture consumer, bounded scheduler, and sealed action router are integrated as a candidate under #255 and consume the Actor #45 contract without crawling Actor storage. Native Windows packaging, host/guest relay qualification, and drained live-trial evidence remain planned in [[REQ-128]], [[REQ-129]], and [[REQ-130]]. Actor producer code is out of scope for this requirement.
 
 ## Status
 
-Planned; no active-capture consumer/orchestrator or live qualification exists.
+Candidate implementation integrated; native Windows live qualification and reviewed calibration remain unproven.

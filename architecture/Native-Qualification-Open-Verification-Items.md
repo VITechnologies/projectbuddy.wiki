@@ -1,0 +1,3 @@
+# Native Qualification Open Verification Items
+
+The Windows Guest Additions/shared-folder behavior and its read-only removal must be proven on the exact VM. The VirtualBox NAT source address must be observed and the firewall rule bound to that exact source; `10.0.2.2` is not accepted as an assumption. NSIS user-level execution, log/exit propagation, installed extension provenance, hidden interactive task behavior, relay source filtering, capture stop, and final drain all require native Windows evidence. The Vagrant `LockMachine(..., LockType_Shared)` issue remains tracked by [#257](https://github.com/VITechnologies/projectbuddy/issues/257); a successful direct import does not claim that Vagrant blocker fixed.

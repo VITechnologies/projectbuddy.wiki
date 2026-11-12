@@ -10,9 +10,7 @@ qualification.
 server-bound one-of-action integration through PR #254. [[TEST-126]] records
 offline calibration-scorer tests only; no calibration dataset, frozen
 thresholds, or live qualification result exists for #253.
-[[TEST-127]] and [[TEST-128]] are planned P2 active-capture stream and
-backpressure/cancellation cases dependent on Actor issue #45; they do not imply
-that the Actor producer contract or ProjectBuddy consumer is implemented.
+[[TEST-127]] and [[TEST-128]] validate the offline P2 Actor-resource and scheduler candidate; they do not imply native Windows qualification. [[TEST-129]] / [[TEST-130]] / [[TEST-131]] specify the remaining hash-verified Windows staging, restricted relay, and live capture-to-action evidence gates in [[Planned-Epic-250-Native-Qualification-Design]].
 
 <!-- table: | Test | Stimulus | Required observation | -->
 - [[TEST-089]]
@@ -54,4 +52,7 @@ that the Actor producer contract or ProjectBuddy consumer is implemented.
 - [[TEST-126]]
 - [[TEST-127]]
 - [[TEST-128]]
+- [[TEST-129]]
+- [[TEST-130]]
+- [[TEST-131]]
 <!-- /table -->

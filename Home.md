@@ -42,8 +42,7 @@ and the compliance stamp stay there instead of here).
   ([[SYS-REQ-031]], [[SYS-REQ-032]], PR #254). [Issue #253](https://github.com/VITechnologies/projectbuddy/issues/253)
   remains open for reviewed calibration data, frozen thresholds, and live
   qualification. No live VM/model/capture run is claimed.
-- P2 [issue #255](https://github.com/VITechnologies/projectbuddy/issues/255) is
-  planned to consume Actor's active-capture MCP contract ([Actor #45](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/45)); it does not crawl Actor storage. No active-capture bridge is implemented.
+- P2 [issue #255](https://github.com/VITechnologies/projectbuddy/issues/255) integrates the active-capture MCP consumer and bounded three-mode scheduler in develop through PRs #256 and #258. The Actor resource producer is pinned only as a local candidate; no native Windows live capture/model/action or calibration run is qualified. [Issue #257](https://github.com/VITechnologies/projectbuddy/issues/257) tracks the Vagrant inspection blocker. The proposed native qualification topology is [[Planned-Epic-250-Native-Qualification-Design]]; it does not authorize implementation or production activation.
 
 ## Structure
 

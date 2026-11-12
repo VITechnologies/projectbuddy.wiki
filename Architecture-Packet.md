@@ -34,6 +34,7 @@ stakeholders and concerns, and retained decision rationale.
 - [[Deployment-View]]
 - [[Planned-Windows-Bootstrap-Proof-Contract]]
 - [[Planned-Cross-Platform-Qualification-And-Release-Proof-Contract]]
+- [[Planned-Epic-250-Native-Qualification-Design]]
 - [[Correspondence-And-Rationale]]
 - [[ADR-Index]]
 <!-- /sections -->

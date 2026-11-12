@@ -1,0 +1,3 @@
+# Native Qualification Traceability
+
+[[SYS-REQ-033]] allocates the existing admission/scheduler contracts [[REQ-126]] and [[REQ-127]] plus planned native staging, relay, and result contracts [[REQ-128]], [[REQ-129]], and [[REQ-130]]. Existing offline P0/P1 behavior is covered by [[SYS-REQ-030]], [[SYS-REQ-031]], [[SYS-REQ-032]], [[TEST-122]], [[TEST-123]], [[TEST-124]], [[TEST-125]], and [[TEST-126]]. Native Windows gates are [[TEST-129]], [[TEST-130]], and [[TEST-131]].
