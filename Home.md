@@ -43,6 +43,7 @@ and the compliance stamp stay there instead of here).
   remains open for reviewed calibration data, frozen thresholds, and live
   qualification. No live VM/model/capture run is claimed.
 - P2 [issue #255](https://github.com/VITechnologies/projectbuddy/issues/255) integrates the active-capture MCP consumer and bounded three-mode scheduler in develop through PRs #256 and #258. The Actor resource producer is pinned only as a local candidate; no native Windows live capture/model/action or calibration run is qualified. [Issue #257](https://github.com/VITechnologies/projectbuddy/issues/257) tracks the Vagrant inspection blocker. The proposed native qualification topology is [[Planned-Epic-250-Native-Qualification-Design]]; it does not authorize implementation or production activation.
+- [[SYS-REQ-034]] and [[REQ-131]] through [[REQ-133]] add pre-implementation constraints for interrupted downloads, operator-approved storage reserve, and run-bound loopback ports; verification remains planned.
 
 ## Structure
 

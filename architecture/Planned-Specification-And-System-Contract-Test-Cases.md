@@ -11,6 +11,7 @@ server-bound one-of-action integration through PR #254. [[TEST-126]] records
 offline calibration-scorer tests only; no calibration dataset, frozen
 thresholds, or live qualification result exists for #253.
 [[TEST-127]] and [[TEST-128]] validate the offline P2 Actor-resource and scheduler candidate; they do not imply native Windows qualification. [[TEST-129]] / [[TEST-130]] / [[TEST-131]] specify the remaining hash-verified Windows staging, restricted relay, and live capture-to-action evidence gates in [[Planned-Epic-250-Native-Qualification-Design]].
+[[TEST-132]] / [[TEST-133]] / [[TEST-134]] add interruption-safe artifact caching, storage-reserve refusal, and collision-free loopback-port binding; they do not authorize cleanup or an automatic retry.
 
 <!-- table: | Test | Stimulus | Required observation | -->
 - [[TEST-089]]
@@ -55,4 +56,7 @@ thresholds, or live qualification result exists for #253.
 - [[TEST-129]]
 - [[TEST-130]]
 - [[TEST-131]]
+- [[TEST-132]]
+- [[TEST-133]]
+- [[TEST-134]]
 <!-- /table -->

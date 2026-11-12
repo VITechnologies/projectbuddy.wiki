@@ -9,5 +9,6 @@ This architecture and verification contract is proposed only. It authorizes no i
 - [[Native-Qualification-Failure-And-Recovery]]
 - [[Native-Qualification-Evidence-And-Calibration]]
 - [[Native-Qualification-Open-Verification-Items]]
+- [[Native-Qualification-Network-And-Storage-Budgets]]
 - [[Native-Qualification-Traceability]]
 <!-- /sections -->

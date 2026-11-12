@@ -123,6 +123,7 @@ reviewed.
 - [[SYS-REQ-031]]
 - [[SYS-REQ-032]]
 - [[SYS-REQ-033]]
+- [[SYS-REQ-034]]
 <!-- /table -->
 
 ## External Interfaces

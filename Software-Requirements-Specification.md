@@ -168,6 +168,9 @@
 - [[REQ-128]]
 - [[REQ-129]]
 - [[REQ-130]]
+- [[REQ-131]]
+- [[REQ-132]]
+- [[REQ-133]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
@@ -256,7 +259,7 @@ and native Windows PPL work.
 
 P1 #253 offline UI/oracle and one-of exact-action route merged in PR #254 (`61d6e6dd`); 2,231 tests, 97% coverage, and all seven checks passed. No live VM/model/capture, host-model calibration, or thresholds are claimed. SBOM and native Windows PPL remain excluded.
 
-P2 [#255](https://github.com/VITechnologies/projectbuddy/issues/255) depends on [Actor #45](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/45) for active-capture reads. The read-only consumer, bounded three-mode scheduler, and sealed one-of-two action route are integrated in develop through PRs #256 and #258 ([[SYS-REQ-033]] / [[REQ-126]] / [[REQ-127]] / [[TEST-127]] / [[TEST-128]]), but the Actor pin remains local-candidate-only. [[REQ-128]] / [[REQ-129]] / [[REQ-130]] specify the proposed native Windows staging, relay, and drained-trial evidence needed next. No native Windows capture/model/action run or reviewed calibration dataset is qualified; [issue #257](https://github.com/VITechnologies/projectbuddy/issues/257) tracks the Vagrant inspection blocker. ProjectBuddy must not crawl Actor storage.
+P2 [#255](https://github.com/VITechnologies/projectbuddy/issues/255) depends on [Actor #45](https://github.com/svelderrainruiz/labview-benchmark-actor/issues/45) for active-capture reads. The read-only consumer, bounded three-mode scheduler, and sealed one-of-two action route are integrated in develop through PRs #256 and #258 ([[SYS-REQ-033]] / [[REQ-126]] / [[REQ-127]] / [[TEST-127]] / [[TEST-128]]), but the Actor pin remains local-candidate-only. [[REQ-128]] / [[REQ-129]] / [[REQ-130]] specify the proposed native Windows staging, relay, and drained-trial evidence; [[REQ-131]] / [[REQ-132]] / [[REQ-133]] add resumable artifact, storage-reserve, and per-run port preflight. [[SYS-REQ-034]] allocates these native infrastructure constraints. No native Windows capture/model/action run or reviewed calibration dataset is qualified; [issue #257](https://github.com/VITechnologies/projectbuddy/issues/257) tracks the Vagrant inspection blocker. ProjectBuddy must not crawl Actor storage.
 
 ## Baseline Authoring Corrections
 
