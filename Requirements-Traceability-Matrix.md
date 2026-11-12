@@ -14,7 +14,7 @@ summary.
 [[Planned-Windows-Bootstrap-Test-Cases]].
 `TEST-070` through `TEST-088` are planned cases in
 [[Planned-Cross-Platform-Qualification-Test-Cases]].
-`TEST-089` through `TEST-105`, and `TEST-107` through `TEST-134`, are indexed in
+`TEST-089` through `TEST-105`, and `TEST-107` through `TEST-135`, are indexed in
 [[Planned-Specification-And-System-Contract-Test-Cases]]. Each test page states
 whether its cases are planned or executed; the index itself does not imply a
 passing implementation or live qualification result.
@@ -151,6 +151,7 @@ passing implementation or live qualification result.
 - [[REQ-131]]
 - [[REQ-132]]
 - [[REQ-133]]
+- [[REQ-134]]
 <!-- /table -->
 
 ## System-To-Software Allocation
@@ -196,6 +197,7 @@ of an individual software row's status.
 - [[SYS-REQ-032]]
 - [[SYS-REQ-033]]
 - [[SYS-REQ-034]]
+- [[SYS-REQ-035]]
 <!-- /table -->
 
 ## Status legend

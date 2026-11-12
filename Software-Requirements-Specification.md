@@ -171,6 +171,7 @@
 - [[REQ-131]]
 - [[REQ-132]]
 - [[REQ-133]]
+- [[REQ-134]]
 <!-- /table -->
 
 `REQ-039` records the six conditions in the accepted `ADR-0006` baseline.
