@@ -1,20 +1,20 @@
-# SYS-REQ-035: Provide a bound Remmina console and shared guest view
+# SYS-REQ-035: Provide a bound VS Code guest console
 
 ## Requirement
 
-For an explicitly authorized native Windows trial, the system shall provide an operator-controlled Remmina RDP session to the exact run-bound guest and a separate read-only live desktop view in the shared browser surface.
+For an explicitly authorized native Windows trial, the system shall provide one VS Code-integrated console bound to the exact run-bound guest. The panel replaces Remmina and the separate shared-browser mirror. It permits operator keyboard and mouse input only during setup, then becomes read-only before capture begins and remains read-only through model review and the single authorized synthetic UI action.
 
 ## Rationale
 
-Operators need to inspect the actual Windows guest while the shared browser surface lets a remote reviewer observe the same desktop. Both views must identify the same VM and must not silently become a capture, model, or UI-action authority.
+Operators need to inspect and prepare the actual Windows guest from VS Code without exposing host desktop content or granting unbounded control. Setup input and benchmark authority are separate: the panel's input channel closes before capture, while the model-selected synthetic action remains governed by the run's dedicated MCP authorization.
 
 ## Fit Criterion
 
-The console launcher accepts only a currently valid run grant and verifies the registered VM UUID plus exactly one RDP mapping whose protocol is TCP, host IP is `127.0.0.1`, guest port is `3389`, and host port equals the RDP port sealed for that run. It refuses an expired grant, changed identity, missing or duplicate RDP rule, non-loopback host binding, or port mismatch. Remmina connects only to `127.0.0.1` and that sealed host port; the operator enters any guest credential interactively in Remmina, and credentials never appear in process arguments, URLs, environment dumps, logs, receipts, or evidence. The shared browser view displays only the guest desktop of that same VM, is bound to the same run ID and UUID, listens only on host loopback, and has no keyboard, mouse, or action endpoint. The synthetic UI `taskId` rendered in the guest is the visual marker; the mirror metadata must report the same run ID and VM UUID as the grant. Mirror frames may exist only in volatile memory while the view is open and shall never be written to disk; closing the view or expiring the grant clears its frame buffer and removes its run-scoped temporary directory. Verification observes a zero frame-buffer count and an empty temporary directory after close. Opening or closing either view does not start capture, invoke a model, dispatch an action, or otherwise mutate the guest. Grant expiry, VM teardown, or operator disconnect invalidates both views.
+Require a valid grant for the exact run/VM and one TCP RDP forward from `127.0.0.1:<sealed-port>` to guest port `3389`; refuse mismatches or ambiguity. The VS Code panel and transport are loopback-only and render only that guest. Use the pinned RDP component and credential/logging controls in [[Native-Qualification-Console-Panel-Design]]. Credentials are interactive, not persisted or logged. The grant binds run, VM, panel session, setup-only keyboard/mouse, and expiry; clipboard, file transfer, host shortcuts, and generic actions are disabled. The controller enforces `SETUP -> LOCKING -> READ_ONLY -> CAPTURING -> REVIEWING -> ACTION -> CLOSED`: block input, drain and acknowledge the bounded queue, commit the read-only server lock, then start Capture Desktop. Failure or controller loss refuses capture; setup never reopens. Setup input defines the baseline; no operator input follows capture start. During capture/review the panel is read-only; one model-selected synthetic choice acts only through authorized MCP. Its run-bound receipt binds grant digest, run/VM, server/tool, candidate, event ID, and outcome; panel input cannot issue or repeat it. App-owned storage retains no credentials, input payloads, or raw frames; buffers and private scratch are cleared on close/expiry/teardown. OS swap/crash dumps are outside this guarantee. Identity, phase-lock, and cleanup failures fail closed without another VM or public listener.
 
 ## Verification
 
-[[TEST-135]] verifies exact VM/port binding, Remmina connection, same-session visual identity in the shared view, read-only mirror behavior, credential non-disclosure, and teardown/expiry. System-level integration remains planned until reviewed end-to-end evidence exists.
+[[TEST-135]] verifies grant/VM/port binding, VS Code panel identity, setup-only input and server-side phase lock, credential privacy, model-authorized single-action separation, and cleanup. System-level integration remains planned until reviewed end-to-end evidence exists.
 
 ## Source
 
@@ -30,12 +30,12 @@ High
 
 ## TestArtifact
 
-Planned redacted run/VM binding, loopback listener inspection, matching guest-frame marker from Remmina and the browser mirror, negative input-route checks, credential scan, and cleanup record. No screenshots or credentials are published as artifacts.
+Planned redacted run/VM/panel binding, loopback listener inspection, matching guest `taskId`, input-phase transition evidence, forbidden-route and credential scans, exactly-one MCP action receipt, and cleanup record. No screenshots or credentials are published as artifacts.
 
 ## CodeRef
 
-Allocation to [[REQ-134]]; an uncommitted local candidate in `scripts/assisted_benchmark_console.py` attempts a grant-bound Remmina launcher and read-only mirror. The candidate is not an integrated or qualified implementation.
+Allocation to [[REQ-134]] and proposed architecture [[Native-Qualification-Console-Panel-Design]]; the existing local candidate in `scripts/assisted_benchmark_console.py` is Remmina-based and does not satisfy this revised VS Code-panel requirement. No integrated VS Code panel implementation exists.
 
 ## Status
 
-Planned; a local-only candidate has offline tests but its CLI is currently broken. The complete requirement and live console behavior remain unverified and unqualified.
+Planned; the Remmina candidate passed synthetic Xephyr pixel-isolation checks but failed to produce its marked window in the live trial. The revised VS Code panel, guest identity, phase lock, model workflow, and end-to-end behavior are unimplemented and unqualified.

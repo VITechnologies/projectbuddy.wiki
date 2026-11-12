@@ -5,6 +5,7 @@ This architecture and verification contract is proposed only. It authorizes no i
 <!-- sections -->
 - [[Native-Qualification-Scope-And-Boundary]]
 - [[Native-Qualification-Components-And-Trust-Boundaries]]
+- [[Native-Qualification-Console-Panel-Design]]
 - [[Native-Qualification-Run-Sequence]]
 - [[Native-Qualification-Failure-And-Recovery]]
 - [[Native-Qualification-Evidence-And-Calibration]]
