@@ -1,5 +1,6 @@
 # Ecosystem
 
+<!-- page-kind: note -->
 The repositories below form the ecosystem whose wikis share one standard ([#318](https://github.com/VITechnologies/projectbuddy/issues/318)). They are recorded as sources of one
 local RSR requirement-registry constellation; this page is the human-readable list.
 
