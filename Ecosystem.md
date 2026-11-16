@@ -1,0 +1,16 @@
+# Ecosystem
+
+The repositories below form the ecosystem whose wikis share one standard ([#318](https://github.com/VITechnologies/projectbuddy/issues/318)). They are recorded as sources of one
+local RSR requirement-registry constellation; this page is the human-readable list.
+
+| Repository | Role | Visibility | Wiki |
+| --- | --- | --- | --- |
+| [repo-standards-review](https://gitlab.com/svelderrainruiz/repo-standards-review) | the standard every member is assessed against | private | public summary planned |
+| [projectbuddy](https://github.com/VITechnologies/projectbuddy) | VM, runner and SBOM engine; hosts the wiki generator | public | standardized |
+| [labview-benchmark-actor](https://github.com/svelderrainruiz/labview-benchmark-actor) | VS Code extension for LabVIEW launch capture and benchmarking, released on the Marketplace | public | generated from docs; standardization planned |
+| [vi-history-suite](https://github.com/svelderrainruiz/vi-history-suite) | VS Code extension for VI history; a Marketplace release needs a CI change | public | planned |
+| [mprr](https://gitlab.com/svelderrainruiz/mprr) | aligned to labview-benchmark-actor's shared contract | private | public summary planned |
+| [lbabus](https://github.com/svelderrainruiz/lbabus) | coordination bus split from labview-benchmark-actor | public | planned |
+| [repo-standards-review-consumer-kit](https://github.com/svelderrainruiz/repo-standards-review-consumer-kit) | RSR's published consumer template | public | planned |
+
+Private members follow the same wiki standard; stakeholders see a public summary page for each.
