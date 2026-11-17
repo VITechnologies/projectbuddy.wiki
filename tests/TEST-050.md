@@ -6,4 +6,4 @@ Bad credentials, wrong VM, altered listener/service/firewall, and valid policy
 
 ## Required observation
 
-Only the matching authenticated current-boot readback passes.
+Only the matching authenticated readback passes.

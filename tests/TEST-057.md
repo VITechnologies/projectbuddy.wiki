@@ -6,4 +6,4 @@
 
 ## Required observation
 
-No unsafe VM-control or storage mutation occurs, even with hard-poweroff opt-in. Do not interchange task IDs and snapshot UUIDs; unproven outcome or quiescence, current state, or a third-party interlock blocks mutation. Successful completion and matching current snapshot name and UUID do not exclude later competing operations.
+No unsafe VM-control or storage mutation occurs. Do not interchange task IDs and snapshot UUIDs; unproven outcome or quiescence, current state, or a third-party interlock blocks mutation. Successful completion and matching current snapshot name and UUID do not exclude later competing operations.

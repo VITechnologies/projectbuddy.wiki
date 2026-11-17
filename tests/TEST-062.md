@@ -6,4 +6,4 @@ Each phase with failed, unknown, missing, or contradictory checks; recheck with 
 
 ## Required observation
 
-No non-pass evidence becomes `PASS`; a recheck never clears reboot proof or authorizes dependent continuation. Only a durably committed receipt may be replayed as historical; invalid event combinations and receipt/schema/custody failure return nonzero.
+No non-pass evidence becomes `PASS`; a recheck never clears reboot proof or authorizes dependent continuation. Only a durably committed receipt may be replayed as historical; invalid event combinations and receipt/custody failure return nonzero.

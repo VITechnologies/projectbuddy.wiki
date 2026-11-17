@@ -6,4 +6,4 @@ Use different VM UUIDs or generations across creation, registration, and job; re
 
 ## Required observation
 
-The lineage fails or remains unknown; only one verified fresh instance can satisfy each end-to-end lane.
+The lineage fails or remains unknown; none of these instances satisfies an end-to-end lane.

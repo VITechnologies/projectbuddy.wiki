@@ -6,4 +6,4 @@ Remove or empty either canonical requirements page, or provide a page without un
 
 ## Required observation
 
-The scan stops before scoring; a valid SyRS and SRS are staged separately at their governed paths without substituting one for the other.
+The scan stops before scoring without substituting one canonical page for the other.

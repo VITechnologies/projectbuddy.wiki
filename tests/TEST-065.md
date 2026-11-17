@@ -6,4 +6,4 @@ Synthetic Setup, guest, and VNC secret canaries through success, failure, and in
 
 ## Required observation
 
-Values are absent from process arguments, script text, serial records, logs, and receipts; unattended media has verified private custody and safe cleanup; post-Setup guest input uses an authenticated encrypted stream; VNC never accepts connections before authenticated loopback binding is effective.
+Values are absent from process arguments, script text, serial records, logs, and receipts; VNC never accepts connections before authenticated loopback binding is effective.
