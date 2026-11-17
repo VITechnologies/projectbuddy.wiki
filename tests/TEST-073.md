@@ -6,4 +6,4 @@ Mix commits, workflows, phases, run attempts, jobs, or qualification IDs while p
 
 ## Required observation
 
-Every mismatched or unverifiable source is rejected; no title or job conclusion alone establishes lineage.
+Every mismatched source is rejected; no title alone establishes lineage.

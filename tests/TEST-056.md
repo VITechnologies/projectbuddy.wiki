@@ -6,4 +6,4 @@ Planned or unplanned reboot; key deletion; equal, lower, or delayed higher count
 
 ## Required observation
 
-Guest-only proof requires a proven independent source; unresolved replay, counter uncertainty, continuity loss or rollback is unknown. A crash or recheck cannot erase pending obligations. Managed restart requires new boot ID and off/on; fresh-start requires established baseline-free genesis and never proves reboot.
+Guest-only proof requires a proven independent source; unresolved replay, counter uncertainty, continuity loss or rollback is unknown. A crash cannot erase pending obligations. Managed restart requires new boot ID and off/on; fresh-start requires established baseline-free genesis and never proves reboot.

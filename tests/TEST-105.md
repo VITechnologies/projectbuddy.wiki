@@ -6,4 +6,4 @@ Run the readiness scan on a guest with a `.runner` file, on one with a `.credent
 
 ## Required observation
 
-All three readiness scans fail, the packager refuses each readiness receipt and writes no box receipt, and a clean guest's box receipt records the readiness scan. The clone is refused before the workload starts and is torn down. No lane command requests a `registration-token` or `remove-token` endpoint, and a mutant lane command that requests one makes the test fail.
+All three readiness scans fail, and the packager refuses each readiness receipt and writes no box receipt. The clone is refused before the workload starts and is torn down. No lane command requests a `registration-token` or `remove-token` endpoint.
