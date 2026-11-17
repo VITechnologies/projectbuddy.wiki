@@ -10,7 +10,7 @@ local RSR requirement-registry constellation; this page is the human-readable li
 | [projectbuddy](https://github.com/VITechnologies/projectbuddy) | VM, runner and SBOM engine; hosts the wiki generator | public | standardized |
 | [labview-benchmark-actor](https://github.com/svelderrainruiz/labview-benchmark-actor) | VS Code extension for LabVIEW launch capture and benchmarking, released on the Marketplace | public | generated from docs; standardization planned |
 | [vi-history-suite](https://github.com/svelderrainruiz/vi-history-suite) | VS Code extension for VI history; a Marketplace release needs a CI change | public | planned |
-| [mprr](https://gitlab.com/svelderrainruiz/mprr) | aligned to labview-benchmark-actor's shared contract | private | public summary planned |
+| [mprr](https://gitlab.com/svelderrainruiz/mprr) | aligned to labview-benchmark-actor's shared contract | private | private; [public summary](mprr-Summary) |
 | [lbabus](https://github.com/svelderrainruiz/lbabus) | coordination bus split from labview-benchmark-actor | public | planned |
 | [repo-standards-review-consumer-kit](https://github.com/svelderrainruiz/repo-standards-review-consumer-kit) | RSR's published consumer template | public | planned |
 
