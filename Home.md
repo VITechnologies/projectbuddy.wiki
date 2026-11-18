@@ -56,14 +56,19 @@ section at a time:
 - `software-requirements/`: one page per `REQ-###`, including a retired
   page for each retired ID.
 - `tests/`: one page per `TEST-###`. A stub page marks an ID that is
-  registered in the RTM but has no test-case definition yet.
+  registered in the RTM but has no test-case definition yet. Under ecosystem
+  wiki standard `@7`, 30 pages run their test files at a recorded member
+  commit and list those files' test cases verbatim, as pytest reports them
+  (#366); the rest still describe their test in prose (#357, #367).
 - `architecture/`: one page per Architecture Packet section; a parent
   section lists its child sections.
 
 The four spec pages above are hubs. Their requirement and test tables, and
 the Architecture Packet's sections, are invisible-marker indexes of those
 pages. Each ID page holds one `## <Column>` section per table column with
-the cell text on one line; its title line carries the RTM short title. The
+the cell text, which may span several lines: the hub shows it as one cell
+with its lines joined by `<br>`, so a section holds no literal `<br>` and no
+code fence; its title line carries the RTM short title. The
 standards scan reassembles the hubs into the original single documents and
 fails closed if any page content would be left out, so keep extra notes off
 ID and section pages. For whole-table review, signed-in GitHub users can
@@ -76,7 +81,7 @@ generated views; edit these pages, not the views.
 
 Link conventions: write unpiped `[[Page-Name]]` links (no `|` alias and no
 `#heading` anchor; link the section page instead), and link every ID
-mention, for example `[[REQ-001]]`. IDs in code formatting stay unlinked.
+mention, for example `[[REQ-001]]`. IDs in code formatting, and in a test-case item's verbatim name after ` › `, stay unlinked.
 Pages are capped at 16 KiB (16,384 bytes); split a growing section into
 child pages. The standards scan enforces these link rules and the page cap,
 and it fails without staging anything if any page breaks them.
