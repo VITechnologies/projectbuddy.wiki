@@ -41,7 +41,8 @@ scope on the test pages of allocated requirements, and it caused every control-r
 
 ## Since Then
 
-Figures are relative. The result above is unchanged. What follows is what happened after it, including what did not work.
+Figures are relative. The result above is unchanged. What follows is what happened after it, including what did
+not work.
 
 ### Ecosystem adoption
 
