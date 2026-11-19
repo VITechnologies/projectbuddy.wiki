@@ -11,7 +11,7 @@ Member commit: projectbuddy `4113c9deed252cc7f7b9380cc768ad2c105bbb5e`. Run thes
 
 ## Required observation
 
-Each test case below passes at the member commit. Together they cover [[REQ-096]] and [[SYS-REQ-028]].
+Each test case below passes at the member commit. Linked requirements, not verified here: [[REQ-096]] and [[SYS-REQ-028]].
 
 - `scripts/tests/test_approval_gate_record.py` › test_verdicts_map_to_the_four_decisions[verdict0-expected0]
 - `scripts/tests/test_approval_gate_record.py` › test_verdicts_map_to_the_four_decisions[verdict1-expected1]

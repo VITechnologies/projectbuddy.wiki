@@ -11,7 +11,7 @@ Member commit: projectbuddy `4113c9deed252cc7f7b9380cc768ad2c105bbb5e`. Run thes
 
 ## Required observation
 
-Each test case below passes at the member commit. Together they cover [[REQ-119]] and [[SYS-REQ-029]].
+Each test case below passes at the member commit. Linked requirements, not verified here: [[REQ-119]] and [[SYS-REQ-029]].
 
 - `scripts/tests/test_assisted_benchmark_contract.py` › test_checked_in_contract_matches_actor_core_and_optional_grid_surface
 - `scripts/tests/test_assisted_benchmark_contract.py` › test_core_only_server_is_supported_but_reports_missing_optional_grid

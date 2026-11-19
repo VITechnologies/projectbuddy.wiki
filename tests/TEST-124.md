@@ -11,7 +11,7 @@ Member commit: projectbuddy `4113c9deed252cc7f7b9380cc768ad2c105bbb5e`. Run thes
 
 ## Required observation
 
-Each test case below passes at the member commit. Together they cover [[REQ-123]] and [[SYS-REQ-031]].
+Each test case below passes at the member commit. Linked requirements, not verified here: [[REQ-123]] and [[SYS-REQ-031]].
 
 - `scripts/tests/test_assisted_benchmark_synthetic_ui.py` › test_seeded_ui_states_and_event_ids_are_repeatable
 - `scripts/tests/test_assisted_benchmark_synthetic_ui.py` › test_independent_oracle_scores_seeded_task[99-approve]

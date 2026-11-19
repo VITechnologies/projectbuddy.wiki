@@ -11,7 +11,7 @@ Member commit: projectbuddy `4113c9deed252cc7f7b9380cc768ad2c105bbb5e`. Run thes
 
 ## Required observation
 
-Each test case below passes at the member commit. Together they cover [[REQ-121]] and [[SYS-REQ-030]].
+Each test case below passes at the member commit. Linked requirements, not verified here: [[REQ-121]] and [[SYS-REQ-030]].
 
 - `scripts/tests/test_assisted_benchmark_live_policy.py` › test_host_identity_digest_is_domain_separated_and_does_not_return_raw_id
 - `scripts/tests/test_assisted_benchmark_live_policy.py` › test_persistent_host_ledger_ignores_home_environment

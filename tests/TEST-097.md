@@ -11,7 +11,7 @@ Member commit: projectbuddy `4113c9deed252cc7f7b9380cc768ad2c105bbb5e`. Run thes
 
 ## Required observation
 
-Each test case below passes at the member commit. Together they cover [[REQ-095]] and [[SYS-REQ-028]].
+Each test case below passes at the member commit. Linked requirements, not verified here: [[REQ-095]] and [[SYS-REQ-028]].
 
 - `scripts/tests/test_approval_gate_checks.py` › test_resolve_ref_accepts_full_refs_and_branch_names
 - `scripts/tests/test_approval_gate_checks.py` › test_ref_precondition_matches_drifts_and_fails_closed

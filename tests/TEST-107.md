@@ -11,7 +11,7 @@ Member commit: projectbuddy `4113c9deed252cc7f7b9380cc768ad2c105bbb5e`. Run thes
 
 ## Required observation
 
-Each test case below passes at the member commit. Together they cover [[REQ-105]].
+Each test case below passes at the member commit. Linked requirements, not verified here: [[REQ-105]].
 
 - `scripts/tests/test_package_vagrant_box.py`
 - `scripts/tests/test_vagrant_clone.py`
