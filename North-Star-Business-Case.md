@@ -74,7 +74,7 @@ test cases and files, with an anchored check against the test code (VITechnologi
 
 | Endpoint | `@5`-era control | `@8` treatment | Outcome |
 | --- | --- | --- | --- |
-| Unsupported claims (primary) | 2.8% | 3.3% | **Failed:** +0.7 points (treatment − control); 95% interval for the page-mean difference −3.5 to +2.2; one-sided p = 0.68 |
+| Unsupported claims (primary) | 2.8% | 3.3% | **Failed:** +0.7 points pooled (treatment − control); page-mean difference control − treatment −0.7 points, 95% interval −3.5 to +2.2; one-sided p = 0.68 |
 | Supported claims retained (91 reference claims) | 92.3% | 87.9% | Passed: −4.5 points, interval −12.6 to +3.1, non-inferior at the 0.20 margin |
 
 The decision rule gives **adopted on mechanism only**, so `@8` stays opt-in. Because the treatment rate is nominally
